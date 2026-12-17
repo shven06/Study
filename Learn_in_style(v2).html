@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PY-TELEMETRY // Python Methods & Functions Reference Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts with graceful offline fallback support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alata&family=Aldrich&family=Audiowide&family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,400&family=Geo:ital@0;1&family=Iceberg&family=Michroma&family=Quantico:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;500;700&family=Silkscreen:wght@400;700&family=Sniglet:wght@400;800&family=Special+Elite&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/agency-fb" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           THEME DESIGN TOKENS & DYNAMIC DUAL-FONT TYPOGRAPHY VARIABLES
+           ========================================================================== */
+        :root {
+            --font-display: 'Agency FB', 'Bahnschrift', 'Impact', 'Arial Narrow', sans-serif;
+            --font-body: 'Verdana', Geneva, Tahoma, sans-serif;
+            --font-mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+            --font-scale: 1;
+            --body-weight: 400;
+            --display-weight: 700;
+        }
+
+        :root[data-theme="light"] {
+            --bg-primary: #f1f5f9;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #e2e8f0;
+            --bg-header: rgba(255, 255, 255, 0.92);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --accent-primary: #0284c7;
+            --accent-secondary: #dc2626;
+            --accent-badge: #e0f2fe;
+            --accent-badge-text: #0369a1;
+            --border-color: #cbd5e1;
+            --card-shadow: 0 4px 15px -2px rgba(15, 23, 42, 0.08);
+            --code-bg: #1e293b;
+            --code-text: #f8fafc;
+            --term-bg: #0f172a;
+            --term-header: #1e293b;
+            --term-text: #38bdf8;
+            --stripe-1: #0284c7;
+            --stripe-2: #1d4ed8;
+            -- stripe-3: #dc2626;
+            --grid-pattern: radial-gradient(#cbd5e1 1px, transparent 1px);
+        }
+
+        :root[data-theme="dark"] {
+            --bg-primary: #121316;
+            --bg-secondary: #1b1d22;
+            --bg-tertiary: #262930;
+            --bg-header: rgba(27, 29, 34, 0.92);
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-primary: #00e5ff;
+            --accent-secondary: #f59e0b;
+            --accent-badge: rgba(0, 229, 255, 0.12);
+            --accent-badge-text: #00e5ff;
+            --border-color: #2e323b;
+            --card-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.5);
+            --code-bg: #16181d;
+            --code-text: #e2e8f0;
+            --term-bg: #0d0e11;
+            --term-header: #181a1f;
+            --term-text: #4ade80;
+            --stripe-1: #00e5ff;
+            --stripe-2: #3b82f6;
+            --stripe-3: #f59e0b;
+            --grid-pattern: radial-gradient(#262930 1px, transparent 1px);
+        }
+
+        :root[data-theme="telemetry"] {
+            --bg-primary: #090a0c;
+            --bg-secondary: #111317;
+            --bg-tertiary: #191c22;
+            --bg-header: rgba(15, 17, 21, 0.95);
+            --text-primary: #ffffff;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --accent-primary: #ff1801;
+            --accent-secondary: #00ff66;
+            --accent-badge: rgba(255, 24, 1, 0.16);
+            --accent-badge-text: #ff4d3d;
+            --border-color: #2d3139;
+            --card-shadow: 0 0 20px rgba(255, 24, 1, 0.08);
+            --code-bg: #070809;
+            --code-text: #f3f4f6;
+            --term-bg: #050607;
+            --term-header: #12151a;
+            --term-text: #00ff66;
+            --stripe-1: #ff1801;
+            --stripe-2: #eab308;
+            --stripe-3: #00ff66;
+            --grid-pattern: linear-gradient(to right, rgba(255, 24, 1, 0.05) 1px, transparent 1px),
+                            linear-gradient(to bottom, rgba(255, 24, 1, 0.05) 1px, transparent 1px);
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        html {
+            font-size: calc(16px * var(--font-scale));
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-weight: var(--body-weight);
+            background-color: var(--bg-primary);
+            background-image: var(--grid-pattern);
+            background-size: 24px 24px;
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            line-height: 1.6;
+        }
+
+        .font-agency {
+            font-family: var(--font-display);
+            font-weight: var(--display-weight) !important;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .font-mono-code {
+            font-family: var(--font-mono);
+        }
+
+        /* Subtle Typography Popover Styling */
+        .typo-popover {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 38px -6px rgba(0, 0, 0, 0.55);
+        }
+
+        .typo-select {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .typo-select:focus {
+            border-color: var(--accent-primary);
+            outline: none;
+        }
+
+        /* Racing Stripe Top Accent */
+        .racing-curb {
+            height: 6px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                135deg,
+                var(--stripe-1),
+                var(--stripe-1) 20px,
+                var(--stripe-2) 20px,
+                var(--stripe-2) 40px,
+                var(--stripe-3) 40px,
+                var(--stripe-3) 60px
+            );
+        }
+
+        /* Delineating Border between Methods */
+        .method-divider {
+            position: relative;
+            height: 2px;
+            margin: 2.25rem 0;
+            background: linear-gradient(90deg, var(--accent-primary) 0%, var(--border-color) 35%, var(--border-color) 85%, transparent 100%);
+        }
+        .method-divider::after {
+            content: "/// APEX SECTOR SPLIT ///";
+            position: absolute;
+            right: 0;
+            top: -10px;
+            font-family: 'Agency FB', 'Impact', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            background: var(--bg-primary);
+            padding: 0 8px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+            border: 2px solid var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-primary);
+        }
+
+        /* Card & UI Component Styling */
+        .telemetry-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--accent-primary);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+        .telemetry-card:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .paddock-box {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+        }
+
+        .anchor-chip {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            transition: all 0.15s ease;
+        }
+        .anchor-chip:hover {
+            background-color: var(--accent-primary);
+            color: #ffffff;
+            border-color: var(--accent-primary);
+            transform: translateY(-1px);
+        }
+
+        /* Syntax Highlighting Colors (IDE Style) */
+        .syn-kw { color: #c678dd; font-weight: bold; }
+        .syn-str { color: #98c379; }
+        .syn-num { color: #d19a66; }
+        .syn-com { color: #7f848e; font-style: italic; }
+        .syn-fn { color: #61afef; }
+        .syn-op { color: #56b6c2; }
+
+        /* Scroll offset for sticky header */
+        .method-anchor {
+            scroll-margin-top: 130px;
+        }
+        .category-anchor {
+            scroll-margin-top: 115px;
+        }
+
+        /* Shift Light Indicator animation in Telemetry Mode */
+        @keyframes pulse-led {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .led-blink {
+            animation: pulse-led 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Racing Curb Accent -->
+    <div class="racing-curb sticky top-0 z-50"></div>
+
+    <!-- Sticky Telemetry Navigation Bar -->
+    <header class="sticky top-[6px] z-40 backdrop-blur-md border-b" style="background-color: var(--bg-header); border-color: var(--border-color);">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            
+            <!-- Brand & Telemetry Status -->
+            <div class="flex items-center justify-between">
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded flex items-center justify-center font-agency text-2xl font-bold text-white shadow" style="background-color: var(--accent-primary);">
+                        PY
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-agency text-2xl tracking-wider font-bold" style="color: var(--text-primary);">PYTHON TELEMETRY</span>
+                            <span class="text-xs px-2 py-0.5 rounded font-agency font-bold tracking-widest" style="background-color: var(--accent-badge); color: var(--accent-badge-text);">CS-NOTES v3.12</span>
+                        </div>
+                        <p class="text-xs hidden sm:block" style="color: var(--text-muted);">JDM &amp; World Motorsport Edition // Complete Method &amp; Function Reference</p>
+                    </div>
+                </a>
+
+                <!-- Mobile Theme Switcher Button -->
+                <button onclick="cycleTheme()" class="lg:hidden px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1.5 border" style="background-color: var(--bg-tertiary); border-color: var(--border-color); color: var(--text-primary);">
+                    <span id="theme-icon-mobile">🌙</span>
+                    <span id="theme-label-mobile" class="font-agency text-sm">DARK SPEC</span>
+                </button>
+            </div>
+
+            <!-- Search, Expand All, and 3-Way Theme Selector -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <!-- Live Search Input -->
+                <div class="relative flex-grow sm:flex-grow-0 sm:w-64 md:w-72">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        oninput="handleSearchAndFilter()"
+                        placeholder="Search method, O(n), GT-R, Spa..." 
+                        class="w-full pl-9 pr-8 py-1.5 rounded text-xs border focus:outline-none"
+                        style="background-color: var(--bg-primary); border-color: var(--border-color); color: var(--text-primary);"
+                    >
+                    <svg class="w-4 h-4 absolute left-2.5 top-2" style="color: var(--text-muted);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1.5 text-xs px-1 rounded hover:opacity-80" style="color: var(--text-muted);">✕</button>
+                </div>
+
+                <!-- Expand/Collapse All Exam Notes Button -->
+                <button 
+                    id="toggleAllNotesBtn" 
+                    onclick="toggleAllBulletNotes()" 
+                    class="px-3 py-1.5 rounded text-xs font-bold border transition hover:opacity-90 flex items-center gap-1.5"
+                    style="background-color: var(--bg-tertiary); border-color: var(--border-color); color: var(--text-primary);"
+                    title="Reveal or hide all 2nd & 3rd bullet points across every method card"
+                >
+                    <span class="font-agency text-sm tracking-wider" id="toggleAllNotesText">▾ EXPAND ALL NOTES</span>
+                </button>
+
+                <!-- Subtle & Hidden Typography Dual-Font Settings Popover Trigger -->
+                <div class="relative" id="typographyMenuWrapper">
+                    <button 
+                        id="typoTriggerBtn"
+                        onclick="toggleTypoPopover(event)" 
+                        class="px-3 py-1.5 rounded text-xs border transition hover:opacity-90 flex items-center gap-1.5"
+                        style="background-color: var(--bg-tertiary); border-color: var(--border-color); color: var(--text-primary);"
+                        title="Customize Dual-Font Combinations, Size & Boldness (Offline Ready)"
+                    >
+                        <span class="font-serif font-bold text-sm" style="color: var(--accent-primary);">Aa</span>
+                        <span class="font-agency text-sm tracking-wider hidden sm:inline">TYPOGRAPHY</span>
+                        <span class="text-[10px] opacity-75">▾</span>
+                    </button>
+
+                    <!-- Hidden Floating Cockpit Typography Panel -->
+                    <div 
+                        id="typoPopoverPanel" 
+                        class="typo-popover hidden absolute right-0 mt-2 w-80 sm:w-96 rounded-lg p-4 z-50 text-xs"
+                        onclick="event.stopPropagation()"
+                    >
+                        <!-- Popover Header & Offline/Online Network Badge -->
+                        <div class="flex items-center justify-between pb-2.5 mb-3 border-b" style="border-color: var(--border-color);">
+                            <div>
+                                <div class="font-agency text-base tracking-wider" style="color: var(--text-primary);">COCKPIT TYPOGRAPHY &amp; READABILITY</div>
+                                <div class="text-[10px]" style="color: var(--text-muted);">Dual-Font Engine • Saved Automatically for Offline Study</div>
+                            </div>
+                            <span id="fontNetworkStatusBadge" class="px-2 py-0.5 rounded text-[10px] font-agency tracking-widest border">
+                                CHECKING...
+                            </span>
+                        </div>
+
+                        <!-- 1. Curated 2-Font Combination Presets Dropdown -->
+                        <div class="mb-3">
+                            <label for="fontComboPresetSelect" class="block font-agency text-xs tracking-wider mb-1" style="color: var(--accent-primary);">
+                                1. 2-FONT COMBINATION PRESETS (HEADER + BODY)
+                            </label>
+                            <select 
+                                id="fontComboPresetSelect" 
+                                onchange="applyFontComboPreset(this.value)" 
+                                class="typo-select w-full rounded px-2.5 py-1.5 text-xs"
+                            >
+                                <optgroup label="📡 100% Offline Ready (Zero Internet Needed)">
+                                    <option value="offline-classic">System Classic: Agency FB + Verdana (Default)</option>
+                                    <option value="offline-modern">Clean Modern: Trebuchet MS + Arial</option>
+                                    <option value="offline-serif">Academic Serif: Georgia + Times New Roman</option>
+                                    <option value="offline-cree">Indigenous / Clean: BJ Cree + Verdana</option>
+                                </optgroup>
+                                <optgroup label="🏎️ Motorsport &amp; Sci-Fi HUD Combos (Google Fonts + Fallback)">
+                                    <option value="hud-chakra">Telemetry HUD: Chakra Petch + Roboto</option>
+                                    <option value="apex-audiowide">Apex Digital: Audiowide + Alata</option>
+                                    <option value="pit-quantico">Pit-Lane Tactical: Quantico + Roboto</option>
+                                    <option value="jdm-michroma">JDM Widebody: Michroma + Alata</option>
+                                    <option value="sim-aldrich">Sim-Rig Dash: Aldrich + Roboto</option>
+                                    <option value="endurance-iceberg">Endurance Cool: Iceberg + Alata</option>
+                                </optgroup>
+                                <optgroup label="🕹️ Retro, Fun &amp; Character Combos (Google Fonts + Fallback)">
+                                    <option value="retro-silkscreen">8-Bit Arcade Telemetry: Silkscreen + Geo</option>
+                                    <option value="paddock-typewriter">Vintage Paddock Notes: Special Elite + Roboto</option>
+                                    <option value="playful-sniglet">Friendly Study Lounge: Sniglet + Alata</option>
+                                </optgroup>
+                                <option value="custom">-- Custom Mix &amp; Match (Selected Below) --</option>
+                            </select>
+                        </div>
+
+                        <!-- 2. Mix & Match Any 2 Individual Fonts -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3 p-2.5 rounded border" style="background-color: var(--bg-primary); border-color: var(--border-color);">
+                            <div>
+                                <label for="primaryDisplayFontSelect" class="block font-agency text-[11px] tracking-wider mb-1" style="color: var(--text-secondary);">
+                                    FONT 1: HEADERS &amp; TITLES
+                                </label>
+                                <select 
+                                    id="primaryDisplayFontSelect" 
+                                    onchange="applyCustomDualFonts()" 
+                                    class="typo-select w-full rounded px-2 py-1 text-xs"
+                                >
+                                    <!-- Populated dynamically from FONT_LIBRARY -->
+                                </select>
+                            </div>
+                            <div>
+                                <label for="secondaryBodyFontSelect" class="block font-agency text-[11px] tracking-wider mb-1" style="color: var(--text-secondary);">
+                                    FONT 2: STUDY NOTES &amp; PROSE
+                                </label>
+                                <select 
+                                    id="secondaryBodyFontSelect" 
+                                    onchange="applyCustomDualFonts()" 
+                                    class="typo-select w-full rounded px-2 py-1 text-xs"
+                                >
+                                    <!-- Populated dynamically from FONT_LIBRARY -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 3. Subtle Font Size & Boldness Adjustments -->
+                        <div class="space-y-3 pt-2 border-t" style="border-color: var(--border-color);">
+                            <!-- Font Scale Control -->
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-agency text-xs tracking-wider" style="color: var(--text-secondary);">FONT SIZE SCALE</span>
+                                    <span id="fontSizeValueLabel" class="font-mono-code text-[11px] font-bold" style="color: var(--accent-primary);">100%</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="stepFontScale(-0.05)" class="px-2 py-0.5 rounded border text-xs font-bold hover:opacity-80" style="background-color: var(--bg-primary); border-color: var(--border-color);">A-</button>
+                                    <input 
+                                        type="range" 
+                                        id="fontScaleSlider" 
+                                        min="0.85" 
+                                        max="1.25" 
+                                        step="0.05" 
+                                        value="1"
+                                        oninput="updateFontScale(this.value)"
+                                        class="w-full accent-sky-500 cursor-pointer"
+                                    >
+                                    <button onclick="stepFontScale(0.05)" class="px-2 py-0.5 rounded border text-xs font-bold hover:opacity-80" style="background-color: var(--bg-primary); border-color: var(--border-color);">A+</button>
+                                </div>
+                            </div>
+
+                            <!-- Body & Header Boldness Controls -->
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block font-agency text-[11px] tracking-wider mb-1" style="color: var(--text-secondary);">
+                                        NOTES BOLDNESS
+                                    </label>
+                                    <div class="grid grid-cols-3 gap-1">
+                                        <button onclick="updateBodyWeight('400')" data-bweight="400" class="bweight-btn py-1 rounded border text-[10px] transition">Reg</button>
+                                        <button onclick="updateBodyWeight('500')" data-bweight="500" class="bweight-btn py-1 rounded border text-[10px] font-medium transition">Med</button>
+                                        <button onclick="updateBodyWeight('700')" data-bweight="700" class="bweight-btn py-1 rounded border text-[10px] font-bold transition">Bold</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block font-agency text-[11px] tracking-wider mb-1" style="color: var(--text-secondary);">
+                                        HEADER BOLDNESS
+                                    </label>
+                                    <div class="grid grid-cols-2 gap-1">
+                                        <button onclick="updateDisplayWeight('400')" data-dweight="400" class="dweight-btn py-1 rounded border text-[10px] transition">Normal</button>
+                                        <button onclick="updateDisplayWeight('700')" data-dweight="700" class="dweight-btn py-1 rounded border text-[10px] font-bold transition">Heavy</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer Reset & Active Pairing Summary -->
+                            <div class="flex items-center justify-between pt-2 border-t text-[11px]" style="border-color: var(--border-color);">
+                                <span id="activeFontSummaryText" class="truncate max-w-[190px]" style="color: var(--text-muted);">Active: Agency FB + Verdana</span>
+                                <button 
+                                    onclick="resetTypographyDefaults()" 
+                                    class="px-2.5 py-1 rounded font-agency tracking-wider text-xs border hover:opacity-90 transition"
+                                    style="background-color: var(--bg-primary); border-color: var(--border-color); color: var(--accent-primary);"
+                                >
+                                    ↺ RESET DEFAULT
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3-Way Theme Toggle Control (Desktop) -->
+                <div class="hidden lg:flex items-center rounded p-0.5 border" style="background-color: var(--bg-primary); border-color: var(--border-color);">
+                    <button onclick="setTheme('light')" id="btn-theme-light" class="px-2.5 py-1 rounded text-xs font-agency tracking-wider transition">
+                        ☀️ DAYLIGHT SPEC
+                    </button>
+                    <button onclick="setTheme('dark')" id="btn-theme-dark" class="px-2.5 py-1 rounded text-xs font-agency tracking-wider transition">
+                        🌙 MIDNIGHT TOKYO
+                    </button>
+                    <button onclick="setTheme('telemetry')" id="btn-theme-telemetry" class="px-2.5 py-1 rounded text-xs font-agency tracking-wider transition flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-red-500 led-blink inline-block"></span> PIT WALL HUD
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Quick-Filter Bar -->
+        <div class="border-t px-4 py-1.5 overflow-x-auto" style="background-color: var(--bg-secondary); border-color: var(--border-color);">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+                <div class="flex items-center gap-1.5 whitespace-nowrap" id="categoryFilterBar">
+                    <span class="font-agency text-xs uppercase mr-1" style="color: var(--text-muted);">SECTOR FILTER:</span>
+                    <button onclick="filterCategory('all')" data-cat="all" class="cat-pill px-2.5 py-0.5 rounded text-xs font-agency tracking-wider font-bold transition">ALL SECTORS (78)</button>
+                    <button onclick="filterCategory('string')" data-cat="string" class="cat-pill px-2.5 py-0.5 rounded text-xs font-agency tracking-wider transition">1. STRINGS (17)</button>
+                    <button onclick="filterCategory('list')" data-cat="list" class="cat-pill px-2.5 py-0.5 rounded text-xs font-agency tracking-wider transition">2. LISTS (11)</button>
+                    <button onclick="filterCategory('dict')" data-cat="dict" class="cat-pill px-2.5 py-0.5 rounded text-xs font-agency tracking-wider transition">3. DICTIONARIES (10)</button>
+                    <button onclick="filterCategory('set')" data-cat="set" class="cat-pill px-2.5 py-0.5 rounded text-xs font-agency tracking-wider transition">4. SETS (9)</button>
+                    <button onclick="filterCategory('tuple')" data-cat="tuple" class="cat-pill px-2.5 py-0.5 rounded text-xs font-agency tracking-wider transition">5. TUPLES (2)</button>
+                    <button onclick="filterCategory('math')" data-cat="math" class="cat-pill px-2.5 py-0.5 rounded text-xs font-agency tracking-wider transition">6. MATH MODULE (14)</button>
+                    <button onclick="filterCategory('builtin')" data-cat="builtin" class="cat-pill px-2.5 py-0.5 rounded text-xs font-agency tracking-wider transition">7. BUILT-INS (17)</button>
+                </div>
+                <div class="hidden xl:flex items-center gap-3 text-xs font-agency tracking-wider whitespace-nowrap" style="color: var(--text-muted);">
+                    <span>VISIBLE METHODS: <strong id="visibleCountBadge" style="color: var(--accent-primary);">80</strong></span>
+                    <span>•</span>
+                    <a href="#paddock-index" class="underline hover:opacity-80" style="color: var(--accent-primary);">JUMP TO PADDOCK INDEX ↑</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="top" class="max-w-7xl w-full mx-auto px-4 py-6 flex-grow">
+
+        <!-- Hero Study Guide Banner -->
+        <section class="paddock-box rounded-lg p-5 mb-6 relative overflow-hidden">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-2 py-0.5 text-xs font-agency tracking-widest rounded font-bold text-white" style="background-color: var(--accent-primary);">COLLEGE CS STUDY NOTES &amp; LIVE REFERENCE</span>
+                        <span id="heroFontBadge" class="px-2 py-0.5 text-xs font-agency tracking-widest rounded border" style="border-color: var(--border-color); color: var(--text-secondary);">DUAL-FONT: AGENCY FB + VERDANA</span>
+                        <span class="px-2 py-0.5 text-xs font-agency tracking-widest rounded border" style="border-color: var(--border-color); color: var(--text-secondary);">BIG-O &amp; MUTABILITY TAGS</span>
+                    </div>
+                    <h1 class="font-agency text-3xl sm:text-4xl font-bold tracking-wide mb-1">
+                        PYTHON METHODS &amp; TELEMETRY DATA SHEET
+                    </h1>
+                    <p class="text-xs sm:text-sm max-w-3xl" style="color: var(--text-secondary);">
+                        Engineered for rapid exam revision and side-by-side coding. Every method features time complexity, mutability behavior, progressive <strong>"Read more ▾"</strong> exam edge-case bullets, runnable syntax, and <strong>VS Code / PyCharm</strong> terminal outputs powered by iconic <strong>JDM legends (GT-R R34, Supra MK4, RX-7 FD)</strong>, <strong>supercars (911 GT3 RS)</strong>, <strong>SUVs (Land Cruiser, Defender 110)</strong>, and circuits like <strong>Nürburgring, Spa-Francorchamps, Motegi, Monaco, and Tokyo C1</strong>.
+                    </p>
+                </div>
+
+                <!-- Quick Exam Cheat Box -->
+                <div class="rounded p-3 border text-xs shrink-0 md:w-72" style="background-color: var(--bg-primary); border-color: var(--border-color);">
+                    <div class="font-agency text-sm font-bold tracking-wider mb-1.5 flex items-center justify-between" style="color: var(--accent-primary);">
+                        <span>🏁 EXAM PIT-WALL CHEAT SHEET</span>
+                        <span>PY 3.x</span>
+                    </div>
+                    <ul class="space-y-1 text-[11px]" style="color: var(--text-secondary);">
+                        <li>• <strong>Immutable:</strong> <code class="font-mono-code">str</code>, <code class="font-mono-code">tuple</code>, <code class="font-mono-code">int</code>, <code class="font-mono-code">float</code> (Methods ALWAYS return a new object).</li>
+                        <li>• <strong>Mutable:</strong> <code class="font-mono-code">list</code>, <code class="font-mono-code">dict</code>, <code class="font-mono-code">set</code> (In-place methods like <code class="font-mono-code">.sort()</code> return <code class="font-mono-code">None</code>!).</li>
+                        <li>• <strong>Hash Lookup:</strong> <code class="font-mono-code">dict</code> &amp; <code class="font-mono-code">set</code> membership <code class="font-mono-code">in</code> is <code class="font-mono-code">O(1)</code> average vs <code class="font-mono-code">O(n)</code> for lists.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             THE PADDOCK INDEX (QUICK-ACCESS HYPERLINK DIRECTORY)
+             ========================================================================== -->
+        <section id="paddock-index" class="paddock-box rounded-lg p-5 mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b" style="border-color: var(--border-color);">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🏎️</span>
+                    <h2 class="font-agency text-2xl font-bold tracking-wider">THE PADDOCK HYPERLINK INDEX // INSTANT METHOD TELEPORT</h2>
+                </div>
+                <span class="text-xs" style="color: var(--text-muted);">Click any method badge below to jump directly to its syntax &amp; telemetry card</span>
+            </div>
+
+            <!-- Dynamically Populated Hyperlink Grid Organized by Category -->
+            <div id="QuickIndexContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated by JavaScript on load -->
+            </div>
+        </section>
+
+        <!-- Empty Search State Message -->
+        <div id="emptySearchState" class="hidden paddock-box rounded-lg p-10 text-center my-8">
+            <div class="font-agency text-3xl mb-2" style="color: var(--accent-primary);">⚠️ TELEMETRY SIGNAL LOST // NO MATCHING METHODS</div>
+            <p class="text-sm mb-4" style="color: var(--text-secondary);">No Python methods or automotive examples matched your search query.</p>
+            <button onclick="clearSearch()" class="px-4 py-2 rounded font-agency tracking-wider text-sm font-bold text-white" style="background-color: var(--accent-primary);">
+                RESET TELEMETRY FILTERS
+            </button>
+        </div>
+
+        <!-- ==========================================================================
+             METHODS & FUNCTIONS CARDS CONTAINER
+             ========================================================================== -->
+        <div id="methodsMasterContainer" class="space-y-12">
+            <!-- Populated by JavaScript from comprehensive dataset -->
+        </div>
+
+    </main>
+
+    <!-- Floating Back to Pit Lane (Top) Button -->
+    <a 
+        href="#top" 
+        title="Return to Paddock Index (Top)"
+        class="fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full font-agency tracking-wider text-sm font-bold shadow-lg border flex items-center gap-2 transition transform hover:scale-105"
+        style="background-color: var(--accent-primary); color: #ffffff; border-color: rgba(255,255,255,0.2);"
+    >
+        <span>▲ PIT LANE (TOP)</span>
+    </a>
+
+    <!-- Footer -->
+    <footer class="border-t mt-16 py-8 px-4 text-xs" style="background-color: var(--bg-secondary); border-color: var(--border-color); color: var(--text-muted);">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="font-agency text-lg font-bold" style="color: var(--text-primary);">PY-TELEMETRY STUDY SYSTEM</span>
+                <span>|</span>
+                <span>Nürburgring • Spa-Francorchamps • Motegi • Monaco • Tokyo C1</span>
+            </div>
+            <div>
+                Designed for Computer Science Students &amp; Automotive Enthusiasts • Single-File HTML Reference
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         COMPLETE PYTHON METHODS DATASET & INTERACTIVE LOGIC
+         ========================================================================== -->
+    <script>
+        const CATEGORIES_META = [
+            {
+                id: 'string',
+                number: '01',
+                title: 'STRING METHODS (str)',
+                subtitle: 'Immutable text manipulation for chassis codes, driver telemetry tags, and lap logs.',
+                badge: 'IMMUTABLE SEQUENCE',
+                icon: '🔤'
+            },
+            {
+                id: 'list',
+                number: '02',
+                title: 'LIST METHODS (list)',
+                subtitle: 'Dynamic, mutable ordered arrays for starting grids, garage lineups, and sector splits.',
+                badge: 'MUTABLE SEQUENCE',
+                icon: '📋'
+            },
+            {
+                id: 'dict',
+                number: '03',
+                title: 'DICTIONARY METHODS (dict)',
+                subtitle: 'O(1) hash-map key-value lookup tables for ECU tuning maps, car specs, and lap records.',
+                badge: 'HASH MAP / MUTABLE',
+                icon: '🗂️'
+            },
+            {
+                id: 'set',
+                number: '04',
+                title: 'SET METHODS (set)',
+                subtitle: 'Unordered collections of unique hashable elements for Vendiagram track & tire analysis.',
+                badge: 'UNIQUE HASH SET',
+                icon: '⭕'
+            },
+            {
+                id: 'tuple',
+                number: '05',
+                title: 'TUPLE METHODS (tuple)',
+                subtitle: 'Fixed, write-protected records for GPS circuit coordinates and homologation specs.',
+                badge: 'IMMUTABLE RECORD',
+                icon: '🔒'
+            },
+            {
+                id: 'math',
+                number: '06',
+                title: 'MATH MODULE (import math)',
+                subtitle: 'High-precision IEEE 754 floating-point aerodynamics, cornering G-force, and engine kinematics.',
+                badge: 'STANDARD LIBRARY',
+                icon: '📐'
+            },
+            {
+                id: 'builtin',
+                number: '07',
+                title: 'ESSENTIAL BUILT-IN FUNCTIONS',
+                subtitle: 'Core globally available Python functions for iteration, aggregation, sorting, and type inspection.',
+                badge: 'GLOBAL BUILT-INS',
+                icon: '⚡'
+            }
+        ];
+
+        const PYTHON_METHODS_DATA = [
+            // =========================================================================
+            // 1. STRING METHODS (17)
+            // =========================================================================
+            {
+                id: 'str-strip',
+                category: 'string',
+                name: 'str.strip()',
+                complexity: 'O(n)',
+                mutability: 'Returns New str',
+                bullets: [
+                    'Removes leading and trailing whitespace (spaces, tabs \\t, newlines \\n) or a custom set of specified characters from both ends of a string.',
+                    'Exam Edge Case: Passing an argument like strip("R34") does NOT strip the exact substring "R34"—it strips any combination of the characters "R", "3", and "4" from the outer edges until a non-matching character is hit.',
+                    'Related Variants: Use lstrip() to clean only the left/leading edge and rstrip() to clean only the right/trailing edge (very common when reading raw CSV telemetry files line-by-line).'
+                ],
+                syntax: 'string.strip(chars=None)',
+                code: `raw_ecu_tag = "   ***BNR34 Skyline GT-R V-Spec***\\n "\nclean_tag = raw_ecu_tag.strip().strip("*")\nprint(f"Cleaned Chassis ID: '{clean_tag}'")`,
+                output: `Cleaned Chassis ID: 'BNR34 Skyline GT-R V-Spec'`
+            },
+            {
+                id: 'str-split',
+                category: 'string',
+                name: 'str.split()',
+                complexity: 'O(n)',
+                mutability: 'Returns list[str]',
+                bullets: [
+                    'Breaks a string into a Python list of substrings using a specified delimiter (defaults to any whitespace sequence if sep is omitted).',
+                    'Crucial Exam Nuance: Calling s.split() with no arguments treats consecutive spaces as a single separator and ignores leading/trailing whitespace, whereas s.split(" ") splits strictly on every single space character (producing empty strings "").',
+                    'Performance Tip: Pass maxsplit=k to limit the number of splits to k, leaving the remainder of the string intact as the final list element.'
+                ],
+                syntax: 'string.split(sep=None, maxsplit=-1)',
+                code: `telemetry_csv = "Nürburgring-Nordschleife,Porsche 911 GT3 RS,6:44.848,296kmh"\ncircuit, car, lap_time, top_speed = telemetry_csv.split(",")\nprint(f"Track: {circuit} | Car: {car} | Lap: {lap_time}")`,
+                output: `Track: Nürburgring-Nordschleife | Car: Porsche 911 GT3 RS | Lap: 6:44.848`
+            },
+            {
+                id: 'str-join',
+                category: 'string',
+                name: 'str.join()',
+                complexity: 'O(n)',
+                mutability: 'Returns New str',
+                bullets: [
+                    'Concatenates an iterable (list, tuple, generator) of strings into a single string, inserting the caller string as the separator between each element.',
+                    'Interview & Exam Must-Know: Always use "".join(list_of_strings) instead of repeated += concatenation in a loop; join() pre-allocates memory in O(n) time, whereas += in a loop can degrade to O(n²).',
+                    'TypeError Pitfall: Every item inside the iterable MUST be a string (str); if your list contains integers (like lap numbers or RPM), convert them first using map(str, items) or a generator expression.'
+                ],
+                syntax: 'separator_string.join(iterable_of_strings)',
+                code: `spa_sectors = ["La Source", "Eau Rouge", "Raidillon", "Kemmel Straight", "Blanchimont"]\nroute_map = " -> ".join(spa_sectors)\nprint(route_map)`,
+                output: `La Source -> Eau Rouge -> Raidillon -> Kemmel Straight -> Blanchimont`
+            },
+            {
+                id: 'str-replace',
+                category: 'string',
+                name: 'str.replace()',
+                complexity: 'O(n)',
+                mutability: 'Returns New str',
+                bullets: [
+                    'Returns a copy of the string where occurrences of a target substring (old) are replaced with a new substring (new).',
+                    'Because Python strings are immutable, the original string variable is never altered unless you reassign it (e.g., s = s.replace(...)).',
+                    'Optional Count Parameter: Provide a third integer argument count to replace only the first N occurrences from left to right.'
+                ],
+                syntax: 'string.replace(old, new, count=-1)',
+                code: `setup_note = "Twin Ring Motegi: Wet Tires, Wet Suspension, Wet Aero Map"\ndry_update = setup_note.replace("Wet", "Slick Dry", 2)\nprint(dry_update)`,
+                output: `Twin Ring Motegi: Slick Dry Tires, Slick Dry Suspension, Wet Aero Map`
+            },
+            {
+                id: 'str-find',
+                category: 'string',
+                name: 'str.find()',
+                complexity: 'O(n * m)',
+                mutability: 'Returns int Index',
+                bullets: [
+                    'Searches the string for the first occurrence of a substring and returns its lowest 0-based starting index, or -1 if the substring is not found.',
+                    'Exam Comparison (find vs index): Unlike str.index(), str.find() NEVER raises a ValueError when a substring is missing—making it safe for conditional checks without try/except blocks.',
+                    'Note: If you only need to check whether a substring exists (True/False) rather than its position, prefer the cleaner Pythonic operator: "Turbo" in engine_spec.'
+                ],
+                syntax: 'string.find(sub, start=0, end=len(string))',
+                code: `jdm_vin = "JZA80-Supra-2JZ-GTE-TwinTurbo"\nengine_pos = jdm_vin.find("2JZ-GTE")\nsupercharger_pos = jdm_vin.find("Supercharger")\nprint(f"2JZ found at index: {engine_pos} | Supercharger index: {supercharger_pos}")`,
+                output: `2JZ found at index: 12 | Supercharger index: -1`
+            },
+            {
+                id: 'str-upper',
+                category: 'string',
+                name: 'str.upper()',
+                complexity: 'O(n)',
+                mutability: 'Returns New str',
+                bullets: [
+                    'Converts all cased alphabetic characters in the string to uppercase and returns the resulting new string.',
+                    'Non-cased characters (digits, symbols, hyphens in chassis codes like "FD3S-13B") pass through completely unchanged.',
+                    'Commonly paired with .lower() or .casefold() to perform case-insensitive user input validation in CLI tools.'
+                ],
+                syntax: 'string.upper()',
+                code: `radio_msg = "box box, pit confirm for soft compound at monaco!"\npit_board = radio_msg.upper()\nprint(pit_board)`,
+                output: `BOX BOX, PIT CONFIRM FOR SOFT COMPOUND AT MONACO!`
+            },
+            {
+                id: 'str-lower',
+                category: 'string',
+                name: 'str.lower()',
+                complexity: 'O(n)',
+                mutability: 'Returns New str',
+                bullets: [
+                    'Converts all uppercase ASCII and Unicode characters in the string to lowercase.',
+                    'Ideal for normalizing search tokens, filenames, and vehicle telemetry keys before storing them in a database or dictionary.',
+                    'Pro Tip: For aggressive international Unicode case-insensitive comparisons (such as German "ß" in "Nordschleife Straße"), str.casefold() is even more thorough than .lower().'
+                ],
+                syntax: 'string.lower()',
+                code: `suv_model = "TOYOTA LAND CRUISER GR-SPORT 300"\nnormalized_slug = suv_model.lower().replace(" ", "_")\nprint(f"Database Key: {normalized_slug}")`,
+                output: `Database Key: toyota_land_cruiser_gr-sport_300`
+            },
+            {
+                id: 'str-title',
+                category: 'string',
+                name: 'str.title()',
+                complexity: 'O(n)',
+                mutability: 'Returns New str',
+                bullets: [
+                    'Returns a titlecased version of the string where the first letter of every word is capitalized and all remaining letters in the word are lowercase.',
+                    'Exam Gotcha: Python defines word boundaries strictly as any non-alphabetic character; therefore, apostrophes or digits split words (e.g., "driver\'s_86".title() becomes "Driver\'S_86").',
+                    'If you only want the very first character of the entire string capitalized, use str.capitalize() instead.'
+                ],
+                syntax: 'string.title()',
+                code: `raw_track = "circuit de spa-francorchamps belgium"\nformatted_track = raw_track.title()\nprint(formatted_track)`,
+                output: `Circuit De Spa-Francorchamps Belgium`
+            },
+            {
+                id: 'str-startswith',
+                category: 'string',
+                name: 'str.startswith()',
+                complexity: 'O(k)',
+                mutability: 'Returns bool',
+                bullets: [
+                    'Returns True if the string starts with the specified prefix, otherwise returns False.',
+                    'Power Feature: The prefix parameter can be a tuple of multiple strings (e.g., ("BNR32", "BCNR33", "BNR34"))—returning True if any one of them matches!',
+                    'Runs in O(k) time where k is the length of the prefix, making it much faster and cleaner than slicing string[:k] == prefix.'
+                ],
+                syntax: 'string.startswith(prefix, start=0, end=len(string))',
+                code: `chassis_codes = ["BNR34-00412", "FD3S-10922", "JZA80-99104", "BNR32-08811"]\ngtr_list = [code for code in chassis_codes if code.startswith(("BNR32", "BNR34"))]\nprint(f"Skyline GT-Rs in Garage: {gtr_list}")`,
+                output: `Skyline GT-Rs in Garage: ['BNR34-00412', 'BNR32-08811']`
+            },
+            {
+                id: 'str-endswith',
+                category: 'string',
+                name: 'str.endswith()',
+                complexity: 'O(k)',
+                mutability: 'Returns bool',
+                bullets: [
+                    'Returns True if the string ends with the specified suffix, otherwise returns False.',
+                    'Just like startswith(), it accepts a tuple of candidate suffixes—frequently used in file parsers to validate extensions like (".csv", ".motec", ".json").',
+                    'Supports optional start and end slice indices to inspect a sub-segment without creating a copy of the string.'
+                ],
+                syntax: 'string.endswith(suffix, start=0, end=len(string))',
+                code: `log_files = ["nurburgring_lap1.motec", "tokyo_c1_run.csv", "setup_notes.txt"]\ntelemetry_logs = [f for f in log_files if f.endswith((".motec", ".csv"))]\nprint(f"Valid Telemetry Logs: {telemetry_logs}")`,
+                output: `Valid Telemetry Logs: ['nurburgring_lap1.motec', 'tokyo_c1_run.csv']`
+            },
+            {
+                id: 'str-format',
+                category: 'string',
+                name: 'str.format()',
+                complexity: 'O(n)',
+                mutability: 'Returns New str',
+                bullets: [
+                    'Performs string interpolation by replacing curly-brace placeholders {} with positional or keyword arguments, supporting rich format specifiers.',
+                    'Format Mini-Language: Use {:.3f} to round floats to 3 decimal places (perfect for millisecond lap times), {:>10} to right-align, or {:,} to insert thousand separators.',
+                    'While modern Python 3.6+ favors f-strings (f"{val}"), str.format() remains essential when reusable template strings are defined before the variables exist.'
+                ],
+                syntax: 'template_string.format(*args, **kwargs)',
+                code: `hud_template = "[{track}] {car} | Boost: {boost:.2f} Bar | RPM: {rpm:,}"\nprint(hud_template.format(track="Tokyo C1", car="Mazda RX-7 FD3S", boost=1.158, rpm=8250))`,
+                output: `[Tokyo C1] Mazda RX-7 FD3S | Boost: 1.16 Bar | RPM: 8,250`
+            },
+            {
+                id: 'str-isdigit',
+                category: 'string',
+                name: 'str.isdigit()',
+                complexity: 'O(n)',
+                mutability: 'Returns bool',
+                bullets: [
+                    'Returns True if the string is non-empty and every character in it is a numeric digit, otherwise False.',
+                    'Exam Trap: Negative numbers ("-42") and floating-point decimals ("6.48") return False because the minus sign "-" and decimal point "." are NOT digit characters!',
+                    'Comparison: str.isdecimal() is stricter (only base-10 digits 0-9), while str.isdigit() also accepts Unicode superscripts like "²", and str.isnumeric() accepts fractions like "½".'
+                ],
+                syntax: 'string.isdigit()',
+                code: `car_number = "63"\nlap_delta = "-0.412"\nprint(f"Car #63 isdigit: {car_number.isdigit()} | Delta isdigit: {lap_delta.isdigit()}")`,
+                output: `Car #63 isdigit: True | Delta isdigit: False`
+            },
+            {
+                id: 'str-isalpha',
+                category: 'string',
+                name: 'str.isalpha()',
+                complexity: 'O(n)',
+                mutability: 'Returns bool',
+                bullets: [
+                    'Returns True if the string contains at least one character and ALL characters are alphabetic letters (A-Z, a-z, or Unicode letters).',
+                    'Any space, hyphen, punctuation mark, or number inside the string immediately causes isalpha() to evaluate to False.',
+                    'If you want to allow both letters AND numbers (e.g., engine code "RB26DETT"), use str.isalnum() instead.'
+                ],
+                syntax: 'string.isalpha()',
+                code: `compound_a = "Soft"\ncompound_b = "C4-Soft"\nprint(f"'Soft' isalpha: {compound_a.isalpha()} | 'C4-Soft' isalpha: {compound_b.isalpha()}")`,
+                output: `'Soft' isalpha: True | 'C4-Soft' isalpha: False`
+            },
+            {
+                id: 'str-count',
+                category: 'string',
+                name: 'str.count()',
+                complexity: 'O(n)',
+                mutability: 'Returns int',
+                bullets: [
+                    'Counts and returns the total number of non-overlapping occurrences of a substring within the string.',
+                    'Important Detail: Because it counts non-overlapping matches from left to right, "AAAA".count("AA") returns 2, not 3.',
+                    'Accepts optional start and end slice bounds to restrict counting to a specific window of the string.'
+                ],
+                syntax: 'string.count(sub, start=0, end=len(string))',
+                code: `gear_shifts = "UP-UP-UP-DOWN-DOWN-UP-UP-DOWN-UP"\nupshifts = gear_shifts.count("UP")\ndownshifts = gear_shifts.count("DOWN")\nprint(f"Motegi Lap Shifts -> Upshifts: {upshifts}, Downshifts: {downshifts}")`,
+                output: `Motegi Lap Shifts -> Upshifts: 6, Downshifts: 3`
+            },
+            {
+                id: 'str-index',
+                category: 'string',
+                name: 'str.index()',
+                complexity: 'O(n * m)',
+                mutability: 'Returns int / Raises Error',
+                bullets: [
+                    'Identical to str.find(), returning the lowest index where the substring starts, EXCEPT it raises a ValueError if the substring is not present.',
+                    'Use str.index() when the substring is guaranteed by specification to exist and a missing token represents a critical data corruption bug.',
+                    'Use str.rindex() to search from the right end of the string (returning the highest index).'
+                ],
+                syntax: 'string.index(sub, start=0, end=len(string))',
+                code: `timing_beam = "POS1:Verstappen|POS2:Norris|POS3:Leclerc"\np2_idx = timing_beam.index("POS2:")\nprint(f"P2 Telemetry Block starts at byte index: {p2_idx}")`,
+                output: `P2 Telemetry Block starts at byte index: 16`
+            },
+            {
+                id: 'str-zfill',
+                category: 'string',
+                name: 'str.zfill()',
+                complexity: 'O(n)',
+                mutability: 'Returns New str',
+                bullets: [
+                    'Pads a numeric string on the left with ASCII zeros ("0") until it reaches the specified total width.',
+                    'Smart Sign Handling (Exam Favorite!): If the string begins with a sign prefix ("+" or "-"), zfill() places the padding zeros AFTER the sign character (e.g., "-7".zfill(4) -> "-007").',
+                    'If the original string length is already greater than or equal to width, the original string is returned untouched.'
+                ],
+                syntax: 'string.zfill(width)',
+                code: `race_number = "7"\nsector_delta = "-42"\nprint(f"Grid Door Plate: #{race_number.zfill(3)} | Formatted Delta: {sector_delta.zfill(6)}ms")`,
+                output: `Grid Door Plate: #007 | Formatted Delta: -00042ms`
+            },
+            {
+                id: 'str-partition',
+                category: 'string',
+                name: 'str.partition()',
+                complexity: 'O(n)',
+                mutability: 'Returns 3-Tuple',
+                bullets: [
+                    'Splits the string at the very first occurrence of sep and always returns a 3-tuple: (head_before_sep, sep_itself, tail_after_sep).',
+                    'Guaranteed Unpacking: If the separator is NOT found, partition() still returns a safe 3-tuple containing (original_string, "", ""), preventing unpacking ValueErrors!',
+                    'Use rpartition(sep) to split at the last occurrence of the delimiter (great for splitting file paths or domain names).'
+                ],
+                syntax: 'string.partition(sep)',
+                code: `telemetry_packet = "BOOST_PRESSURE_BAR=1.45=PEAK"\nmetric, sep, reading = telemetry_packet.partition("=")\nprint(f"Metric: {metric} | Value: {reading}")`,
+                output: `Metric: BOOST_PRESSURE_BAR | Value: 1.45=PEAK`
+            },
+
+            // =========================================================================
+            // 2. LIST METHODS (11)
+            // =========================================================================
+            {
+                id: 'list-append',
+                category: 'list',
+                name: 'list.append()',
+                complexity: 'O(1) Amortized',
+                mutability: 'In-Place (Returns None)',
+                bullets: [
+                    'Adds a single element to the very end of the list in-place, increasing the list length by exactly 1.',
+                    'Classic Exam Trap: Calling grid.append(["Supra", "RX-7"]) appends the entire inner list as a SINGLE nested element at the end, rather than adding two separate strings!',
+                    'Return Value Warning: Like most mutating list methods, .append() modifies the list directly and returns None. Never write my_list = my_list.append(x).'
+                ],
+                syntax: 'list.append(item)',
+                code: `jdm_garage = ["Nissan Skyline GT-R R34", "Toyota Supra MK4"]\njdm_garage.append("Mazda RX-7 FD3S")\nprint(f"Garage Count: {len(jdm_garage)} -> {jdm_garage}")`,
+                output: `Garage Count: 3 -> ['Nissan Skyline GT-R R34', 'Toyota Supra MK4', 'Mazda RX-7 FD3S']`
+            },
+            {
+                id: 'list-extend',
+                category: 'list',
+                name: 'list.extend()',
+                complexity: 'O(k)',
+                mutability: 'In-Place (Returns None)',
+                bullets: [
+                    'Iterates over an iterable (list, tuple, set, string) and appends each of its individual elements to the end of the current list in-place.',
+                    'Time complexity is O(k) where k is the number of elements in the incoming iterable—more memory-efficient than list1 = list1 + list2 which allocates a brand-new list.',
+                    'Watch Out: Passing a bare string like cars.extend("GTR") will iterate character-by-character and add "G", "T", "R" as three separate elements!'
+                ],
+                syntax: 'list.extend(iterable)',
+                code: `offroad_convoy = ["Toyota Land Cruiser 300", "Land Rover Defender 110"]\nsupport_rig = ["Mercedes-AMG G63", "Ford Bronco Raptor"]\noffroad_convoy.extend(support_rig)\nprint(offroad_convoy)`,
+                output: `['Toyota Land Cruiser 300', 'Land Rover Defender 110', 'Mercedes-AMG G63', 'Ford Bronco Raptor']`
+            },
+            {
+                id: 'list-insert',
+                category: 'list',
+                name: 'list.insert()',
+                complexity: 'O(n)',
+                mutability: 'In-Place (Returns None)',
+                bullets: [
+                    'Inserts an item into the list right before the given 0-based index, shifting all subsequent elements one position to the right.',
+                    'Complexity Note: Inserting at index 0 (list.insert(0, x)) requires shifting all n elements in memory (O(n) time). For frequent front-insertions, use collections.deque.appendleft() which is O(1).',
+                    'Out-of-Bounds Behavior: Never raises an IndexError! If index >= len(list), it simply appends to the end; if negative and out of bounds, it inserts at index 0.'
+                ],
+                syntax: 'list.insert(index, item)',
+                code: `monaco_grid = ["Ferrari SF-24", "McLaren MCL38", "Mercedes W15"]\nmonaco_grid.insert(0, "Red Bull RB20 (Pole)")\nprint(f"Starting Grid: {monaco_grid}")`,
+                output: `Starting Grid: ['Red Bull RB20 (Pole)', 'Ferrari SF-24', 'McLaren MCL38', 'Mercedes W15']`
+            },
+            {
+                id: 'list-remove',
+                category: 'list',
+                name: 'list.remove()',
+                complexity: 'O(n)',
+                mutability: 'In-Place (Returns None)',
+                bullets: [
+                    'Searches the list from left to right and removes the FIRST element whose value equals the target argument.',
+                    'Raises a ValueError if the target value does not exist in the list—check with "if item in my_list:" or wrap in a try/except block.',
+                    'If duplicate values exist in the list, only the earliest (lowest index) occurrence is deleted.'
+                ],
+                syntax: 'list.remove(value)',
+                code: `tire_allocation = ["Soft", "Medium", "Soft", "Hard", "Inter"]\ntire_allocation.remove("Soft")  # Uses first set of Softs in Q1\nprint(f"Remaining Pit Tires: {tire_allocation}")`,
+                output: `Remaining Pit Tires: ['Medium', 'Soft', 'Hard', 'Inter']`
+            },
+            {
+                id: 'list-pop',
+                category: 'list',
+                name: 'list.pop()',
+                complexity: 'O(1) last / O(n) idx',
+                mutability: 'In-Place (Returns Item)',
+                bullets: [
+                    'Removes AND returns the element at the specified index (defaults to index -1, the last item, if no index is provided).',
+                    'Unlike append/remove/sort which return None, pop() returns the removed item so you can immediately assign and process it.',
+                    'Algorithmic Complexity: Popping the last item list.pop() is O(1) constant time (ideal for LIFO stacks), whereas list.pop(0) is O(n) because all remaining items must shift left.'
+                ],
+                syntax: 'list.pop(index=-1)',
+                code: `pit_queue = ["Porsche 911 GT3 RS", "Nissan GT-R NISMO", "Honda NSX Type-S"]\nserviced_car = pit_queue.pop(0)  # Release first car in pit lane\nlast_entry = pit_queue.pop()     # Pull last car back to garage\nprint(f"On Track: {serviced_car} | Garage: {last_entry} | Queue: {pit_queue}")`,
+                output: `On Track: Porsche 911 GT3 RS | Garage: Honda NSX Type-S | Queue: ['Nissan GT-R NISMO']`
+            },
+            {
+                id: 'list-sort',
+                category: 'list',
+                name: 'list.sort()',
+                complexity: 'O(n log n)',
+                mutability: 'In-Place (Returns None)',
+                bullets: [
+                    'Sorts the list in-place using Python’s Timsort algorithm (a stable hybrid of Merge Sort and Insertion Sort) and returns None.',
+                    'Custom Key Function: Pass a callable to key= (such as key=len or key=lambda car: car[1]) to sort complex objects or tuples by a specific attribute.',
+                    'Stability Guarantee: Timsort is stable—if two cars have the exact same lap time, their original relative order in the list is preserved.'
+                ],
+                syntax: 'list.sort(*, key=None, reverse=False)',
+                code: `nordschleife_laps = [("Supra MK4", 450.2), ("911 GT3 RS", 404.8), ("GT-R R34", 436.0)]\nnordschleife_laps.sort(key=lambda entry: entry[1])  # Sort fastest (lowest sec) first\nprint(f"Leaderboard: {nordschleife_laps}")`,
+                output: `Leaderboard: [('911 GT3 RS', 404.8), ('GT-R R34', 436.0), ('Supra MK4', 450.2)]`
+            },
+            {
+                id: 'list-reverse',
+                category: 'list',
+                name: 'list.reverse()',
+                complexity: 'O(n)',
+                mutability: 'In-Place (Returns None)',
+                bullets: [
+                    'Reverses the order of elements in the list in-place in O(n) time and O(1) extra space, returning None.',
+                    'Note: .reverse() does NOT sort in descending order—it simply flips the current positional sequence back-to-front.',
+                    'If you need a reversed copy without mutating the original list, use slicing list[::-1] or the built-in reversed(list) iterator.'
+                ],
+                syntax: 'list.reverse()',
+                code: `qualifying_top4 = ["P1: GT3 RS", "P2: AMG GT Black", "P3: Huracán STO", "P4: LFA"]\nqualifying_top4.reverse()  # Reverse-grid sprint race format\nprint(f"Reverse Grid Order: {qualifying_top4}")`,
+                output: `Reverse Grid Order: ['P4: LFA', 'P3: Huracán STO', 'P2: AMG GT Black', 'P1: GT3 RS']`
+            },
+            {
+                id: 'list-index',
+                category: 'list',
+                name: 'list.index()',
+                complexity: 'O(n)',
+                mutability: 'Returns int / Raises Error',
+                bullets: [
+                    'Returns the 0-based index of the first element in the list whose value equals x.',
+                    'Raises a ValueError if the item is not found in the list (unlike strings, Python lists do NOT have a .find() method!).',
+                    'Accepts optional start and stop slice parameters to search within a sub-segment of the list.'
+                ],
+                syntax: 'list.index(x, start=0, end=len(list))',
+                code: `circuits = ["Suzuka", "Motegi", "Spa-Francorchamps", "Monaco", "Nürburgring"]\nspa_idx = circuits.index("Spa-Francorchamps")\nprint(f"Spa-Francorchamps is Stop #{spa_idx + 1} (index {spa_idx}) on calendar")`,
+                output: `Spa-Francorchamps is Stop #3 (index 2) on calendar`
+            },
+            {
+                id: 'list-count',
+                category: 'list',
+                name: 'list.count()',
+                complexity: 'O(n)',
+                mutability: 'Returns int',
+                bullets: [
+                    'Returns the exact number of times value x appears inside the list by scanning every element.',
+                    'Boolean Equivalence Quirk (Exam Favorite!): In Python, bool is a subclass of int where True == 1 and False == 0. Therefore, [1, True, 1].count(1) evaluates to 3!',
+                    'If you need counts of ALL unique items in a list at once, use collections.Counter(my_list) in O(n) total time.'
+                ],
+                syntax: 'list.count(x)',
+                code: `champion_wins = ["Porsche", "Porsche", "Nissan", "Toyota", "Porsche", "Mazda"]\nporsche_titles = champion_wins.count("Porsche")\nprint(f"Porsche Endurance Victories in log: {porsche_titles}")`,
+                output: `Porsche Endurance Victories in log: 3`
+            },
+            {
+                id: 'list-copy',
+                category: 'list',
+                name: 'list.copy()',
+                complexity: 'O(n)',
+                mutability: 'Returns Shallow Copy',
+                bullets: [
+                    'Returns a new list containing a shallow copy of the original list (equivalent to slicing with my_list[:]).',
+                    'Shallow vs. Deep Copy (Critical CS Concept): While reassigning top-level elements in the copy won’t affect the original list, nested mutable objects (like sub-lists or dicts inside the list) still share memory references!',
+                    'To completely clone nested 2D matrices or nested dictionaries, import the copy module and call copy.deepcopy(my_list).'
+                ],
+                syntax: 'list.copy()',
+                code: `base_ecu_map = [1.2, 1.4, 1.5]  # Boost target per gear\nrace_ecu_map = base_ecu_map.copy()\nrace_ecu_map[2] = 1.85          # Crank boost in 3rd gear only on race map\nprint(f"Base Map: {base_ecu_map} | Race Map: {race_ecu_map}")`,
+                output: `Base Map: [1.2, 1.4, 1.5] | Race Map: [1.2, 1.4, 1.85]`
+            },
+            {
+                id: 'list-clear',
+                category: 'list',
+                name: 'list.clear()',
+                complexity: 'O(n)',
+                mutability: 'In-Place (Returns None)',
+                bullets: [
+                    'Removes all items from the list in-place, leaving it empty ([]) with length 0.',
+                    'Reference Aliasing Nuance: Calling my_list.clear() empties the actual list object in memory so any other variables pointing to that same list also see [], whereas my_list = [] only rebinds the local variable name.',
+                    'Equivalent to executing del my_list[:].'
+                ],
+                syntax: 'list.clear()',
+                code: `fault_codes = ["P0300_MISFIRE", "P0299_UNDERBOOST"]\nfault_codes.clear()  # OBD-II scanner reset in pit lane\nprint(f"Active ECU Faults after reset: {fault_codes}")`,
+                output: `Active ECU Faults after reset: []`
+            },
+
+            // =========================================================================
+            // 3. DICTIONARY METHODS (10)
+            // =========================================================================
+            {
+                id: 'dict-get',
+                category: 'dict',
+                name: 'dict.get()',
+                complexity: 'O(1) Average',
+                mutability: 'Read-Only Lookup',
+                bullets: [
+                    'Retrieves the value for a given key if it exists in the dictionary; otherwise returns a fallback default value (which defaults to None).',
+                    'Why Programmers Love It: Unlike bracket notation car["boost"], dict.get("boost") NEVER raises a KeyError when a key is missing.',
+                    'Unlike dict.setdefault(), .get() is strictly read-only and never modifies the underlying dictionary.'
+                ],
+                syntax: 'dict.get(key, default=None)',
+                code: `gtr_specs = {"model": "Skyline R34", "engine": "RB26DETT", "awd": "ATTESA E-TS"}\nturbo_psi = gtr_specs.get("factory_psi", 13.5)\nprint(f"Engine: {gtr_specs.get('engine')} | Boost: {turbo_psi} PSI")`,
+                output: `Engine: RB26DETT | Boost: 13.5 PSI`
+            },
+            {
+                id: 'dict-keys',
+                category: 'dict',
+                name: 'dict.keys()',
+                complexity: 'O(1)',
+                mutability: 'Returns Dynamic View',
+                bullets: [
+                    'Returns a dynamic dict_keys view object displaying all keys currently in the dictionary in insertion order (guaranteed since Python 3.7+).',
+                    'Dynamic View Behavior: If you add or delete keys in the dictionary later, the existing keys_view object automatically reflects those changes without needing to call .keys() again!',
+                    'Set Operations Supported: dict_keys views support mathematical set operations directly (e.g., car_a.keys() & car_b.keys() finds common keys).'
+                ],
+                syntax: 'dict.keys()',
+                code: `defender_110 = {"chassis": "D7x", "engine": "P400 I6", "clearance_mm": 291}\nprint(f"Spec Keys: {list(defender_110.keys())}")`,
+                output: `Spec Keys: ['chassis', 'engine', 'clearance_mm']`
+            },
+            {
+                id: 'dict-values',
+                category: 'dict',
+                name: 'dict.values()',
+                complexity: 'O(1)',
+                mutability: 'Returns Dynamic View',
+                bullets: [
+                    'Returns a dynamic dict_values view object providing access to all values stored in the dictionary.',
+                    'Great for quick numeric aggregations like sum(lap_times.values()) or max(top_speeds.values()).',
+                    'Note: Searching for a value with "x in my_dict.values()" requires a linear O(n) scan, unlike key lookup "k in my_dict" which is O(1).'
+                ],
+                syntax: 'dict.values()',
+                code: `sector_times = {"Sector_1_Eau_Rouge": 31.4, "Sector_2_Pouhon": 46.8, "Sector_3_Bus_Stop": 28.3}\ntotal_spa_lap = sum(sector_times.values())\nprint(f"Total Spa Lap Time: {total_spa_lap:.1f} seconds")`,
+                output: `Total Spa Lap Time: 106.5 seconds`
+            },
+            {
+                id: 'dict-items',
+                category: 'dict',
+                name: 'dict.items()',
+                complexity: 'O(1)',
+                mutability: 'Returns Dynamic View',
+                bullets: [
+                    'Returns a dynamic dict_items view object of (key, value) 2-tuples, enabling clean tuple unpacking in for-loops.',
+                    'Idiomatic Pattern: Always write "for k, v in d.items():" instead of iterating over keys and performing a second lookup d[k].',
+                    'Because dict_items elements are tuples of (key, value), if all values are hashable, dict_items also supports set intersection and difference operations.'
+                ],
+                syntax: 'dict.items()',
+                code: `redline_rpm = {"Mazda RX-7 FD": 8500, "Porsche 911 GT3 RS": 9000, "Lexus LFA": 9500}\nsummary = [f"{car} @ {rpm}RPM" for car, rpm in redline_rpm.items()]\nprint(" | ".join(summary))`,
+                output: `Mazda RX-7 FD @ 8500RPM | Porsche 911 GT3 RS @ 9000RPM | Lexus LFA @ 9500RPM`
+            },
+            {
+                id: 'dict-update',
+                category: 'dict',
+                name: 'dict.update()',
+                complexity: 'O(k)',
+                mutability: 'In-Place (Returns None)',
+                bullets: [
+                    'Merges key-value pairs from another dictionary, an iterable of (key, value) pairs, or keyword arguments into the current dictionary in-place.',
+                    'Overwrite Rule: If a key already exists in the target dictionary, its old value is overwritten by the incoming value.',
+                    'Python 3.9+ Alternative: You can also use the union merge operator d1 | d2 (returns a new dict) or d1 |= d2 (updates in-place).'
+                ],
+                syntax: 'dict.update([other_dict_or_iterable], **kwargs)',
+                code: `supra_build = {"chassis": "JZA80", "hp": 320, "Induction": "Sequential Twin-Turbo"}\nsupra_build.update({"hp": 850, "Induction": "Single HKS T51R"}, ecu="Haltech Elite")\nprint(supra_build)`,
+                output: `{'chassis': 'JZA80', 'hp': 850, 'Induction': 'Single HKS T51R', 'ecu': 'Haltech Elite'}`
+            },
+            {
+                id: 'dict-pop',
+                category: 'dict',
+                name: 'dict.pop()',
+                complexity: 'O(1) Average',
+                mutability: 'In-Place (Returns Value)',
+                bullets: [
+                    'Removes the specified key from the dictionary and returns its corresponding value.',
+                    'Safe Mode: If the key is not found, it returns the optional default argument if provided; if no default was given, it raises a KeyError.',
+                    'Useful for extracting and consuming configuration parameters from a dictionary before passing the remaining kwargs to another function.'
+                ],
+                syntax: 'dict.pop(key[, default])',
+                code: `weight_reduction = {"ac_unit_kg": 18, "rear_seats_kg": 24, "roll_cage_kg": 45}\ndropped_ac = weight_reduction.pop("ac_unit_kg", 0)\nprint(f"Removed AC (-{dropped_ac}kg) | Remaining Mods: {weight_reduction}")`,
+                output: `Removed AC (-18kg) | Remaining Mods: {'rear_seats_kg': 24, 'roll_cage_kg': 45}`
+            },
+            {
+                id: 'dict-popitem',
+                category: 'dict',
+                name: 'dict.popitem()',
+                complexity: 'O(1)',
+                mutability: 'In-Place (Returns 2-Tuple)',
+                bullets: [
+                    'Removes and returns a (key, value) 2-tuple from the dictionary following LIFO (Last-In, First-Out) order.',
+                    'Version History Note: Prior to Python 3.7, popitem() removed an arbitrary item; since Python 3.7+, dictionaries preserve insertion order, so popitem() strictly pops the most recently inserted key-value pair.',
+                    'Raises a KeyError if called on an empty dictionary.'
+                ],
+                syntax: 'dict.popitem()',
+                code: `lap_history = {"Lap 1": "7:12.4", "Lap 2": "7:08.1", "Lap 3 (Track Limits)": "6:59.0"}\ndeleted_lap = lap_history.popitem()\nprint(f"Stewards Deleted: {deleted_lap} | Valid Laps: {lap_history}")`,
+                output: `Stewards Deleted: ('Lap 3 (Track Limits)', '6:59.0') | Valid Laps: {'Lap 1': '7:12.4', 'Lap 2': '7:08.1'}`
+            },
+            {
+                id: 'dict-setdefault',
+                category: 'dict',
+                name: 'dict.setdefault()',
+                complexity: 'O(1) Average',
+                mutability: 'Mutates if Key Missing',
+                bullets: [
+                    'If key is in the dictionary, returns its value without changing anything. If key is NOT present, inserts key with a value of default and returns default.',
+                    'Interview Power Pattern: Ideal for grouping items into lists inside a dictionary in one line: garage.setdefault(brand, []).append(model).',
+                    'Compare with collections.defaultdict(list) which automates this behavior for any missing key access.'
+                ],
+                syntax: 'dict.setdefault(key, default=None)',
+                code: `track_roster = {"Japan": ["Suzuka", "Motegi"]}\ntrack_roster.setdefault("Japan", []).append("Fuji Speedway")\ntrack_roster.setdefault("Germany", []).append("Nürburgring")\nprint(track_roster)`,
+                output: `{'Japan': ['Suzuka', 'Motegi', 'Fuji Speedway'], 'Germany': ['Nürburgring']}`
+            },
+            {
+                id: 'dict-fromkeys',
+                category: 'dict',
+                name: 'dict.fromkeys()',
+                complexity: 'O(n)',
+                mutability: 'Class Method -> New dict',
+                bullets: [
+                    'Class method that creates and returns a new dictionary with keys drawn from an iterable and all values initialized to a single shared value (defaults to None).',
+                    'infamous Exam Bug: Never pass a mutable object like [] as the default value (dict.fromkeys(keys, []))! Every key will point to the EXACT SAME list reference in memory, so appending to one key mutates all of them! Use a dict comprehension {k: [] for k in keys} instead.',
+                    'Also acts as an order-preserving deduplicator: list(dict.fromkeys(items)) removes duplicates from a list while keeping original order!'
+                ],
+                syntax: 'dict.fromkeys(iterable, value=None)',
+                code: `tire_corners = ["FL_Tire", "FR_Tire", "RL_Tire", "RR_Tire"]\ncold_pressures_psi = dict.fromkeys(tire_corners, 28.5)\nprint(cold_pressures_psi)`,
+                output: `{'FL_Tire': 28.5, 'FR_Tire': 28.5, 'RL_Tire': 28.5, 'RR_Tire': 28.5}`
+            },
+            {
+                id: 'dict-clear',
+                category: 'dict',
+                name: 'dict.clear()',
+                complexity: 'O(n)',
+                mutability: 'In-Place (Returns None)',
+                bullets: [
+                    'Removes all key-value pairs from the dictionary in-place, leaving it as an empty dictionary {}.',
+                    'Preserves object identity (id(d) stays identical), so any other functions or modules holding a reference to the dictionary immediately see the cleared state.',
+                    'Returns None.'
+                ],
+                syntax: 'dict.clear()',
+                code: `live_session_cache = {"leader": "Car #1", "safety_car": False, "track_temp_c": 38.2}\nlive_session_cache.clear()  # Checkered flag: flush session buffer\nprint(f"Post-Race Telemetry Buffer: {live_session_cache}")`,
+                output: `Post-Race Telemetry Buffer: {}`
+            },
+
+            // =========================================================================
+            // 4. SET METHODS (9)
+            // =========================================================================
+            {
+                id: 'set-add',
+                category: 'set',
+                name: 'set.add()',
+                complexity: 'O(1) Average',
+                mutability: 'In-Place (Returns None)',
+                bullets: [
+                    'Adds a single hashable element to the set in-place. If the element is already present, the set remains unchanged (no duplicates).',
+                    'Hashability Requirement: You can only add immutable/hashable types (str, int, float, tuple) to a set; attempting set.add([1, 2]) raises TypeError: unhashable type: "list".',
+                    'To add multiple elements from an iterable at once, use set.update(iterable).'
+                ],
+                syntax: 'set.add(elem)',
+                code: `visited_circuits = {"Nürburgring", "Spa-Francorchamps"}\nvisited_circuits.add("Twin Ring Motegi")\nvisited_circuits.add("Nürburgring")  # Duplicate ignored automatically\nprint(f"Unique Tracks Driven ({len(visited_circuits)}): {sorted(visited_circuits)}")`,
+                output: `Unique Tracks Driven (3): ['Nürburgring', 'Spa-Francorchamps', 'Twin Ring Motegi']`
+            },
+            {
+                id: 'set-union',
+                category: 'set',
+                name: 'set.union()',
+                complexity: 'O(len(s) + len(t))',
+                mutability: 'Returns New set',
+                bullets: [
+                    'Returns a new set containing all unique elements from the caller set and all passed iterables combined (A ∪ B).',
+                    'Method vs. Operator Nuance (Exam Favorite!): The method s.union([1, 2]) accepts ANY iterable (lists, tuples, generators), whereas the pipe operator s | other requires both operands to be actual sets!',
+                    'Can accept multiple arguments at once: set_a.union(list_b, tuple_c).'
+                ],
+                syntax: 'set.union(*others)  # or set_a | set_b',
+                code: `jdm_legends = {"Skyline GT-R R34", "Supra MK4"}\neuro_track_weapons = ["Porsche 911 GT3 RS", "BMW M3 CSL"]\ndream_fleet = jdm_legends.union(euro_track_weapons)\nprint(sorted(dream_fleet))`,
+                output: `['BMW M3 CSL', 'Porsche 911 GT3 RS', 'Skyline GT-R R34', 'Supra MK4']`
+            },
+            {
+                id: 'set-intersection',
+                category: 'set',
+                name: 'set.intersection()',
+                complexity: 'O(min(len(s), len(t)))',
+                mutability: 'Returns New set',
+                bullets: [
+                    'Returns a new set containing ONLY the elements that are common to both the caller set and all other provided iterables (A ∩ B).',
+                    'Python optimizes intersection by iterating over the smaller set and testing membership in the larger set in O(1) time per element.',
+                    'Equivalent operator for two sets: set_a & set_b.'
+                ],
+                syntax: 'set.intersection(*others)  # or set_a & set_b',
+                code: `awd_vehicles = {"Skyline GT-R R34", "Land Cruiser 300", "Defender 110", "Audi R8"}\njdm_icons = {"Skyline GT-R R34", "Supra MK4", "RX-7 FD", "Land Cruiser 300"}\njdm_awd = awd_vehicles.intersection(jdm_icons)\nprint(f"JDM + AWD Icons: {sorted(jdm_awd)}")`,
+                output: `JDM + AWD Icons: ['Land Cruiser 300', 'Skyline GT-R R34']`
+            },
+            {
+                id: 'set-difference',
+                category: 'set',
+                name: 'set.difference()',
+                complexity: 'O(len(s))',
+                mutability: 'Returns New set',
+                bullets: [
+                    'Returns a new set containing elements that exist in the caller set but do NOT exist in any of the passed iterables (A - B).',
+                    'Order Matters: Unlike union and intersection, set difference is NOT commutative—a.difference(b) is completely different from b.difference(a).',
+                    'Equivalent operator between two sets: set_a - set_b.'
+                ],
+                syntax: 'set.difference(*others)  # or set_a - set_b',
+                code: `full_calendar = {"Monaco", "Spa", "Motegi", "Nürburgring"}\ncompleted_races = {"Monaco", "Motegi"}\nremaining_tracks = full_calendar.difference(completed_races)\nprint(f"Upcoming Tracks: {sorted(remaining_tracks)}")`,
+                output: `Upcoming Tracks: ['Nürburgring', 'Spa']`
+            },
+            {
+                id: 'set-symmetric-difference',
+                category: 'set',
+                name: 'set.symmetric_difference()',
+                complexity: 'O(len(s) + len(t))',
+                mutability: 'Returns New set',
+                bullets: [
+                    'Returns a new set with elements that are in EITHER the caller set OR the other iterable, but NOT in both (Exclusive OR / A Δ B).',
+                    'Mathematically equivalent to (A | B) - (A & B).',
+                    'Equivalent caret operator for two sets: set_a ^ set_b.'
+                ],
+                syntax: 'set.symmetric_difference(other)  # or set_a ^ set_b',
+                code: `street_tuned = {"Supra MK4", "Skyline GT-R R34", "RX-7 FD"}\nfactory_gt3 = {"Porsche 911 GT3 RS", "AMG GT3", "Skyline GT-R R34"}\nexclusive_cars = street_tuned.symmetric_difference(factory_gt3)\nprint(f"Non-Overlapping Builds: {sorted(exclusive_cars)}")`,
+                output: `Non-Overlapping Builds: ['AMG GT3', 'Porsche 911 GT3 RS', 'RX-7 FD', 'Supra MK4']`
+            },
+            {
+                id: 'set-discard',
+                category: 'set',
+                name: 'set.discard()',
+                complexity: 'O(1) Average',
+                mutability: 'In-Place (Returns None)',
+                bullets: [
+                    'Removes element elem from the set if it is present; if the element is NOT present, it does nothing and NEVER raises an error.',
+                    'Exam Comparison (discard vs remove): Prefer .discard() over .remove() whenever you want idempotent deletion without writing try/except KeyError blocks.',
+                    'Modifies the set in-place and returns None.'
+                ],
+                syntax: 'set.discard(elem)',
+                code: `active_assists = {"ABS", "Traction_Control", "Stability_Management"}\nactive_assists.discard("Traction_Control")  # Driver switches TC off for drift mode\nactive_assists.discard("Launch_Control")    # Missing key -> No error raised!\nprint(f"Remaining Driver Assists: {sorted(active_assists)}")`,
+                output: `Remaining Driver Assists: ['ABS', 'Stability_Management']`
+            },
+            {
+                id: 'set-remove',
+                category: 'set',
+                name: 'set.remove()',
+                complexity: 'O(1) Average',
+                mutability: 'In-Place / Raises KeyError',
+                bullets: [
+                    'Removes element elem from the set in-place, but raises a KeyError if the element is not contained in the set.',
+                    'Notice that set.remove() raises a KeyError (like a dictionary), whereas list.remove() raises a ValueError! This distinction is a classic college Python quiz question.',
+                    'Use set.pop() if you want to remove and return an arbitrary element from a non-empty set.'
+                ],
+                syntax: 'set.remove(elem)',
+                code: `q2_drivers = {"Verstappen", "Norris", "Leclerc", "Piastri"}\nq2_drivers.remove("Piastri")  # Eliminated in knock-out session\nprint(f"Advancing to Q3: {sorted(q2_drivers)}")`,
+                output: `Advancing to Q3: ['Leclerc', 'Norris', 'Verstappen']`
+            },
+            {
+                id: 'set-issubset',
+                category: 'set',
+                name: 'set.issubset()',
+                complexity: 'O(len(s))',
+                mutability: 'Returns bool',
+                bullets: [
+                    'Returns True if every single element in the caller set is also present in other (A ⊆ B).',
+                    'Operator Equivalents: Use set_a <= set_b for subset, or set_a < set_b for a proper subset (where A ⊆ B and A != B).',
+                    'Every set is considered a subset of itself (s.issubset(s) is True), and the empty set set() is a subset of every set.'
+                ],
+                syntax: 'set.issubset(other)  # or set_a <= set_b',
+                code: `fia_required_gear = {"HANS_Device", "Fireproof_Suit", "Snell_Helmet"}\ndriver_bag = {"HANS_Device", "Fireproof_Suit", "Snell_Helmet", "Racing_Gloves", "Balaclava"}\nis_cleared = fia_required_gear.issubset(driver_bag)\nprint(f"Driver Scrutineering Passed: {is_cleared}")`,
+                output: `Driver Scrutineering Passed: True`
+            },
+            {
+                id: 'set-issuperset',
+                category: 'set',
+                name: 'set.issuperset()',
+                complexity: 'O(len(other))',
+                mutability: 'Returns bool',
+                bullets: [
+                    'Returns True if the caller set contains every element present in the other iterable (A ⊇ B).',
+                    'Operator Equivalents: Use set_a >= set_b for superset, or set_a > set_b for a strict/proper superset.',
+                    'Converse of issubset(): a.issuperset(b) is logically identical to b.issubset(a) when both are sets.'
+                ],
+                syntax: 'set.issuperset(other)  # or set_a >= set_b',
+                code: `pit_truck_inventory = {"Soft", "Medium", "Hard", "Intermediate", "Full_Wet"}\nspa_weather_needs = ["Medium", "Intermediate", "Full_Wet"]\nready_for_spa = pit_truck_inventory.issuperset(spa_weather_needs)\nprint(f"Pit Truck covers all Spa weather scenarios: {ready_for_spa}")`,
+                output: `Pit Truck covers all Spa weather scenarios: True`
+            },
+
+            // =========================================================================
+            // 5. TUPLE METHODS (2)
+            // =========================================================================
+            {
+                id: 'tuple-count',
+                category: 'tuple',
+                name: 'tuple.count()',
+                complexity: 'O(n)',
+                mutability: 'Immutable Read-Only',
+                bullets: [
+                    'Returns the number of times a specified value appears inside the tuple.',
+                    'Why Tuples Only Have 2 Methods: Because tuples are strictly immutable sequences, they lack append, extend, remove, pop, sort, and reverse—leaving only .count() and .index()!',
+                    'Immutability Advantage: Because tuples cannot change, a tuple of primitive types is hashable and can be used as a dictionary key (e.g., mapping (lat, lon) GPS coordinates to track corner names).'
+                ],
+                syntax: 'tuple.count(value)',
+                code: `gearbox_ratios_mode = ("Sport", "Track", "Track", "Drift", "Track")\ntrack_mode_selections = gearbox_ratios_mode.count("Track")\nprint(f"Track Mode selected {track_mode_selections} times during Nordschleife stint")`,
+                output: `Track Mode selected 3 times during Nordschleife stint`
+            },
+            {
+                id: 'tuple-index',
+                category: 'tuple',
+                name: 'tuple.index()',
+                complexity: 'O(n)',
+                mutability: 'Returns int / Raises Error',
+                bullets: [
+                    'Searches the tuple and returns the 0-based index of the first occurrence of value x, raising a ValueError if not found.',
+                    'Supports optional start and stop slice indices to search within a bounded window of the tuple.',
+                    'Tuple Packing & Unpacking: Remember that a 1-element singleton tuple requires a trailing comma ("GT3_RS",) whereas ("GT3_RS") is just a string in parentheses!'
+                ],
+                syntax: 'tuple.index(value, start=0, stop=len(tuple))',
+                code: `c1_loop_checkpoints = ("Shibaura", "Edobashi", "Kanda Bridge", "Tanimachi", "Kasumigaseki")\nedobashi_idx = c1_loop_checkpoints.index("Edobashi")\nprint(f"Edobashi Junction is Checkpoint index #{edobashi_idx} on Tokyo C1 Loop")`,
+                output: `Edobashi Junction is Checkpoint index #1 on Tokyo C1 Loop`
+            },
+
+            // =========================================================================
+            // 6. MATH MODULE (14)
+            // =========================================================================
+            {
+                id: 'math-sqrt',
+                category: 'math',
+                name: 'math.sqrt()',
+                complexity: 'O(1)',
+                mutability: 'Returns float',
+                bullets: [
+                    'Returns the non-negative square root of x as a floating-point number (even if x is a perfect square integer like 64 -> 8.0).',
+                    'Domain Error: Passing a negative number like math.sqrt(-1) raises ValueError: math domain error (unlike (-1)**0.5 which returns a complex number).',
+                    'Integer Alternative: In Python 3.8+, use math.isqrt(n) if you want the exact integer floor of a square root without floating-point precision loss.'
+                ],
+                syntax: 'import math\nmath.sqrt(x)',
+                code: `import math\n# Max cornering speed v = sqrt(mu * g * radius)\nmu_slick, g, pouhon_radius_m = 1.65, 9.81, 185.0\napex_speed_ms = math.sqrt(mu_slick * g * pouhon_radius_m)\nprint(f"Spa Pouhon Apex Speed: {apex_speed_ms * 3.6:.1f} km/h")`,
+                output: `Spa Pouhon Apex Speed: 197.0 km/h`
+            },
+            {
+                id: 'math-ceil',
+                category: 'math',
+                name: 'math.ceil()',
+                complexity: 'O(1)',
+                mutability: 'Returns int',
+                bullets: [
+                    'Returns the ceiling of x: the smallest integer greater than or equal to x.',
+                    'Essential for resource allocation problems (e.g., calculating the minimum number of fuel stops or tire stints required to complete an endurance race).',
+                    'Negative Number Nuance: Because it rounds UP toward positive infinity, math.ceil(-3.7) evaluates to -3, NOT -4!'
+                ],
+                syntax: 'import math\nmath.ceil(x)',
+                code: `import math\nrace_distance_laps = 52\ntire_life_laps = 18.5\nrequired_stints = math.ceil(race_distance_laps / tire_life_laps)\nprint(f"Minimum Tire Stints Needed for 52 Laps: {required_stints} stints")`,
+                output: `Minimum Tire Stints Needed for 52 Laps: 3 stints`
+            },
+            {
+                id: 'math-floor',
+                category: 'math',
+                name: 'math.floor()',
+                complexity: 'O(1)',
+                mutability: 'Returns int',
+                bullets: [
+                    'Returns the floor of x: the largest integer less than or equal to x (rounds down toward negative infinity).',
+                    'Exam Distinction (math.floor vs int/trunc): For positive numbers they match, but for negative numbers math.floor(-2.3) is -3, whereas int(-2.3) and math.trunc(-2.3) truncate toward zero to give -2!',
+                    'Identical to the integer floor division operator: math.floor(a / b) == a // b.'
+                ],
+                syntax: 'import math\nmath.floor(x)',
+                code: `import math\nfuel_tank_liters = 100.0\nburn_per_lap_nordschleife = 14.6\nsafe_full_laps = math.floor(fuel_tank_liters / burn_per_lap_nordschleife)\nprint(f"Guaranteed Full Nürburgring Laps before Reserve: {safe_full_laps} laps")`,
+                output: `Guaranteed Full Nürburgring Laps before Reserve: 6 laps`
+            },
+            {
+                id: 'math-pow',
+                category: 'math',
+                name: 'math.pow()',
+                complexity: 'O(1)',
+                mutability: 'Returns float',
+                bullets: [
+                    'Raises x to the power of y (x^y) and ALWAYS converts both arguments to C-level float values before computing.',
+                    'Exam Comparison (math.pow vs built-in pow vs **): math.pow(2, 3) returns float 8.0, whereas built-in pow(2, 3) and 2 ** 3 return exact arbitrary-precision int 8.',
+                    'Also, built-in pow(base, exp, mod) accepts a 3rd modular arithmetic argument for cryptography, while math.pow() strictly takes 2 arguments.'
+                ],
+                syntax: 'import math\nmath.pow(x, y)',
+                code: `import math\n# Aerodynamic Drag Force scales with Velocity squared (v^2)\nspeed_ratio = 300 / 150  # Doubling speed from 150 km/h to 300 km/h on Kemmel Straight\ndrag_multiplier = math.pow(speed_ratio, 2)\nprint(f"Doubling speed multiplies aerodynamic drag by: {drag_multiplier}x")`,
+                output: `Doubling speed multiplies aerodynamic drag by: 4.0x`
+            },
+            {
+                id: 'math-fabs',
+                category: 'math',
+                name: 'math.fabs()',
+                complexity: 'O(1)',
+                mutability: 'Returns float',
+                bullets: [
+                    'Returns the absolute value of x as a floating-point number (float).',
+                    'Difference from built-in abs(): Built-in abs(-5) preserves the integer type (returning int 5) and supports complex numbers, whereas math.fabs(-5) always returns float 5.0 and rejects complex numbers.',
+                    'Useful in numerical telemetry pipelines where strict float type consistency is required.'
+                ],
+                syntax: 'import math\nmath.fabs(x)',
+                code: `import math\ncamber_left_deg = -3.2\ncamber_magnitude = math.fabs(camber_left_deg)\nprint(f"GT3 RS Front Negative Camber Magnitude: {camber_magnitude}°")`,
+                output: `GT3 RS Front Negative Camber Magnitude: 3.2°`
+            },
+            {
+                id: 'math-factorial',
+                category: 'math',
+                name: 'math.factorial()',
+                complexity: 'O(n)',
+                mutability: 'Returns int',
+                bullets: [
+                    'Computes n! (the product of all positive integers from 1 up to n) and returns an exact integer.',
+                    'By mathematical definition, math.factorial(0) returns 1.',
+                    'Raises a ValueError if n is negative, and raises a TypeError if n is a float (even whole floats like 5.0 in Python 3.10+!).'
+                ],
+                syntax: 'import math\nmath.factorial(n)',
+                code: `import math\n# How many distinct ways can 5 JDM legends be arranged in a 5-bay showroom?\njdm_count = 5\ngrid_permutations = math.factorial(jdm_count)\nprint(f"Possible 5-Car Showroom Lineup Orders: {grid_permutations}")`,
+                output: `Possible 5-Car Showroom Lineup Orders: 120`
+            },
+            {
+                id: 'math-gcd',
+                category: 'math',
+                name: 'math.gcd()',
+                complexity: 'O(log(min(a,b)))',
+                mutability: 'Returns int',
+                bullets: [
+                    'Returns the Greatest Common Divisor (largest positive integer that divides all given integer arguments without a remainder).',
+                    'Python 3.9+ Upgrade: math.gcd(*integers) now accepts an arbitrary number of integer arguments (e.g., math.gcd(12, 18, 24)), whereas older versions only took two.',
+                    'In mechanical engineering, dividing ring-gear teeth and pinion-gear teeth by their GCD yields the simplified final drive ratio.'
+                ],
+                syntax: 'import math\nmath.gcd(*integers)',
+                code: `import math\nring_gear_teeth, pinion_teeth = 41, 10\ndivisor = math.gcd(ring_gear_teeth, pinion_teeth)\nprint(f"Simplified Differential Ratio: {ring_gear_teeth // divisor}:{pinion_teeth // divisor} ({ring_gear_teeth/pinion_teeth:.2f}:1)")`,
+                output: `Simplified Differential Ratio: 41:10 (4.10:1)`
+            },
+            {
+                id: 'math-radians',
+                category: 'math',
+                name: 'math.radians()',
+                complexity: 'O(1)',
+                mutability: 'Returns float',
+                bullets: [
+                    'Converts angle x from degrees into radians (x * π / 180).',
+                    'Crucial Exam Reminder: All trigonometric functions in Python’s math module (sin, cos, tan) expect angles in RADIANS, not degrees! Always wrap degree measurements in math.radians() first.',
+                    'For example, math.radians(180) returns math.pi (3.141592653589793).'
+                ],
+                syntax: 'import math\nmath.radians(x)',
+                code: `import math\nkarussell_banking_deg = 33.0  # Nürburgring Caracciola-Karussell banking angle\nbanking_rad = math.radians(karussell_banking_deg)\nprint(f"Karussell 33° Banking in Radians: {banking_rad:.4f} rad")`,
+                output: `Karussell 33° Banking in Radians: 0.5760 rad`
+            },
+            {
+                id: 'math-degrees',
+                category: 'math',
+                name: 'math.degrees()',
+                complexity: 'O(1)',
+                mutability: 'Returns float',
+                bullets: [
+                    'Converts angle x from radians into degrees (x * 180 / π).',
+                    'Typically used right after inverse trigonometric functions like math.atan2(), math.asin(), or math.acos() to display human-readable steering or slip angles.',
+                    'math.degrees(math.pi / 2) evaluates to 90.0.'
+                ],
+                syntax: 'import math\nmath.degrees(x)',
+                code: `import math\nsteering_shaft_rad = 0.523599\nsteering_angle_deg = math.degrees(steering_shaft_rad)\nprint(f"Monaco Loews Hairpin Steering Lock: {steering_angle_deg:.1f}°")`,
+                output: `Monaco Loews Hairpin Steering Lock: 30.0°`
+            },
+            {
+                id: 'math-sin',
+                category: 'math',
+                name: 'math.sin()',
+                complexity: 'O(1)',
+                mutability: 'Returns float',
+                bullets: [
+                    'Returns the trigonometric sine of x (where x is measured in radians), producing a float in the range [-1.0, 1.0].',
+                    'Used in vehicle dynamics to calculate elevation climb gradients (like Eau Rouge at Spa) and lateral force vectors.',
+                    'Floating-Point Precision Note: Due to finite binary representation of π, math.sin(math.pi) returns 1.2246467991473532e-16 (extremely close to 0.0).'
+                ],
+                syntax: 'import math\nmath.sin(x)',
+                code: `import math\neau_rouge_slope_deg = 18.0\nsegment_length_m = 120.0\nelevation_gain_m = segment_length_m * math.sin(math.radians(eau_rouge_slope_deg))\nprint(f"Eau Rouge / Raidillon Climb Gain: +{elevation_gain_m:.1f} meters")`,
+                output: `Eau Rouge / Raidillon Climb Gain: +37.1 meters`
+            },
+            {
+                id: 'math-cos',
+                category: 'math',
+                name: 'math.cos()',
+                complexity: 'O(1)',
+                mutability: 'Returns float',
+                bullets: [
+                    'Returns the trigonometric cosine of x (where x is in radians), producing a float between -1.0 and 1.0.',
+                    'Used in physics simulations to project velocity vectors onto track coordinates or compute normal tire load on banked oval turns like Twin Ring Motegi.',
+                    'Remember to convert degrees with math.radians(deg) before calling math.cos().'
+                ],
+                syntax: 'import math\nmath.cos(x)',
+                code: `import math\ndrift_slip_angle_deg = 25.0\nwheel_speed_kmh = 140.0\nforward_velocity = wheel_speed_kmh * math.cos(math.radians(drift_slip_angle_deg))\nprint(f"RX-7 FD Forward Apex Velocity at 25° Drift Angle: {forward_velocity:.1f} km/h")`,
+                output: `RX-7 FD Forward Apex Velocity at 25° Drift Angle: 126.9 km/h`
+            },
+            {
+                id: 'math-isclose',
+                category: 'math',
+                name: 'math.isclose()',
+                complexity: 'O(1)',
+                mutability: 'Returns bool',
+                bullets: [
+                    'Returns True if two floating-point values a and b are numerically close to each other within a configurable relative or absolute tolerance.',
+                    'Why You MUST Know This for CS Exams: In IEEE 754 floating-point math, 0.1 + 0.2 == 0.3 evaluates to False (0.30000000000000004)! Always use math.isclose(a, b) instead of == when comparing floats.',
+                    'When comparing whether a float is close to zero (0.0), you MUST specify abs_tol=1e-9 because relative tolerance alone is zero when multiplied by 0.0.'
+                ],
+                syntax: 'import math\nmath.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)',
+                code: `import math\nlap_s1_s2 = 0.1 + 0.2\ntarget_delta = 0.3\nprint(f"Direct '==' check: {lap_s1_s2 == target_delta} | math.isclose(): {math.isclose(lap_s1_s2, target_delta)}")`,
+                output: `Direct '==' check: False | math.isclose(): True`
+            },
+            {
+                id: 'math-prod',
+                category: 'math',
+                name: 'math.prod()',
+                complexity: 'O(n)',
+                mutability: 'Returns Numeric Product',
+                bullets: [
+                    'Calculates the product of all elements in the input iterable (the multiplicative counterpart to the built-in sum() function).',
+                    'If the iterable is empty, it returns the start value (which defaults to multiplicative identity 1).',
+                    'Introduced in Python 3.8—eliminates the need for functools.reduce(operator.mul, iterable).'
+                ],
+                syntax: 'import math\nmath.prod(iterable, *, start=1)',
+                code: `import math\n# Overall Drive Ratio = 1st Gear * Transfer Case Low * Final Axle Ratio\nland_cruiser_crawl = [3.60, 2.618, 4.30]\ncrawl_ratio = math.prod(land_cruiser_crawl)\nprint(f"Land Cruiser Rock-Crawl Reduction Ratio: {crawl_ratio:.1f}:1")`,
+                output: `Land Cruiser Rock-Crawl Reduction Ratio: 40.5:1`
+            },
+            {
+                id: 'math-hypot',
+                category: 'math',
+                name: 'math.hypot()',
+                complexity: 'O(k)',
+                mutability: 'Returns float',
+                bullets: [
+                    'Returns the Euclidean norm (hypotenuse length sqrt(x² + y² + ...)) from the origin to a point in N-dimensional space.',
+                    'Numerical Stability: Avoids intermediate overflow or underflow that can occur when manually squaring very large or tiny numbers in math.sqrt(x*x + y*y).',
+                    'Perfect for calculating combined Tire Friction Circle G-Force from longitudinal braking Gs and lateral cornering Gs.'
+                ],
+                syntax: 'import math\nmath.hypot(*coordinates)',
+                code: `import math\nbraking_g = 1.25   # Trail-braking into Motegi Turn 11\ncornering_g = 1.40 # Lateral load\ntotal_traction_g = math.hypot(braking_g, cornering_g)\nprint(f"Combined Friction Circle Tire Load: {total_traction_g:.2f} G")`,
+                output: `Combined Friction Circle Tire Load: 1.88 G`
+            },
+
+            // =========================================================================
+            // 7. ESSENTIAL BUILT-IN FUNCTIONS (17)
+            // =========================================================================
+            {
+                id: 'builtin-len',
+                category: 'builtin',
+                name: 'len()',
+                complexity: 'O(1)',
+                mutability: 'Returns int',
+                bullets: [
+                    'Returns the number of items in a container (string characters, list elements, dictionary key-value pairs, set members, or tuple entries).',
+                    'Why len() is O(1) Constant Time: Python built-in containers store their item count in a C-struct header field (ob_size), so len() reads that integer directly without counting elements in a loop!',
+                    'Note: Generators and iterators (like map/filter/zip objects) do NOT have a known length in advance and raise a TypeError if passed to len().'
+                ],
+                syntax: 'len(s)',
+                code: `nordschleife_corners = ["Tiergarten", "Hatzenbach", "Flugplatz", "Schwedenkreuz", "Aremberg"]\nchassis_code = "BNR34"\nprint(f"Logged Corners: {len(nordschleife_corners)} | Chassis String Length: {len(chassis_code)}")`,
+                output: `Logged Corners: 5 | Chassis String Length: 5`
+            },
+            {
+                id: 'builtin-range',
+                category: 'builtin',
+                name: 'range()',
+                complexity: 'O(1) Memory',
+                mutability: 'Returns Immutable Sequence',
+                bullets: [
+                    'Generates an immutable arithmetic sequence of integers from start (inclusive) to stop (EXCLUSIVE), incrementing by step.',
+                    'Memory Efficiency (Exam Favorite!): range(1_000_000_000) takes the exact same tiny O(1) memory as range(5) because it calculates values lazily on demand using start, stop, and step.',
+                    'Countdown Tip: Use a negative step like range(5, 0, -1) to count backward (5, 4, 3, 2, 1) for race start lights!'
+                ],
+                syntax: 'range(stop)  # or range(start, stop[, step])',
+                code: `red_lights_countdown = list(range(5, 0, -1))\ngear_rpms = list(range(3000, 9001, 1500))\nprint(f"Start Lights: {red_lights_countdown} -> LIGHTS OUT! | Shift Points: {gear_rpms}")`,
+                output: `Start Lights: [5, 4, 3, 2, 1] -> LIGHTS OUT! | Shift Points: [3000, 4500, 6000, 7500, 9000]`
+            },
+            {
+                id: 'builtin-enumerate',
+                category: 'builtin',
+                name: 'enumerate()',
+                complexity: 'O(1) Lazy Iterator',
+                mutability: 'Yields (index, item)',
+                bullets: [
+                    'Wraps any iterable and yields pairs of (counter_index, element), eliminating the need to manually maintain an index variable or write range(len(seq)).',
+                    'Pro Parameter: Pass start=1 to begin counting at 1 instead of 0—ideal for generating 1-based Podium or Starting Grid positions!',
+                    'Returns a lazy enumerate iterator object; wrap in list(enumerate(...)) if you want to print it outside a for-loop.'
+                ],
+                syntax: 'enumerate(iterable, start=0)',
+                code: `podium = ["Porsche 911 GT3 RS", "Nissan GT-R R34", "Toyota Supra MK4"]\nresults = [f"P{pos}: {car}" for pos, car in enumerate(podium, start=1)]\nprint(" | ".join(results))`,
+                output: `P1: Porsche 911 GT3 RS | P2: Nissan GT-R R34 | P3: Toyota Supra MK4`
+            },
+            {
+                id: 'builtin-zip',
+                category: 'builtin',
+                name: 'zip()',
+                complexity: 'O(1) Lazy Iterator',
+                mutability: 'Yields Tuples',
+                bullets: [
+                    'Aggregates elements from two or more iterables in parallel, yielding tuples of corresponding items (e.g., (item_a[0], item_b[0]), ...).',
+                    'Shortest-Length Truncation: By default, zip() stops as soon as the SHORTEST input iterable is exhausted! In Python 3.10+, pass strict=True to raise a ValueError if lengths differ.',
+                    'Matrix Transpose Trick: Calling zip(*matrix) unpacks rows and zips columns together, transposing a 2D grid in one clean expression!'
+                ],
+                syntax: 'zip(*iterables, strict=False)',
+                code: `cars = ["Skyline R34", "RX-7 FD", "Land Cruiser"]\nengines = ["RB26DETT", "13B-REW Rotary", "V35A-FTS Twin-Turbo V6"]\npaired_specs = dict(zip(cars, engines))\nprint(paired_specs)`,
+                output: `{'Skyline R34': 'RB26DETT', 'RX-7 FD': '13B-REW Rotary', 'Land Cruiser': 'V35A-FTS Twin-Turbo V6'}`
+            },
+            {
+                id: 'builtin-map',
+                category: 'builtin',
+                name: 'map()',
+                complexity: 'O(1) Lazy Iterator',
+                mutability: 'Yields Transformed Items',
+                bullets: [
+                    'Applies a transformation function to every item of one or more iterables and returns a lazy iterator yielding the results.',
+                    'Lazy Evaluation: Nothing is computed until you iterate over the map object or pass it to list(), set(), or sum().',
+                    'Can often be written equivalently as a list comprehension [fn(x) for x in items], though map(str.strip, lines) is very clean when using an existing function.'
+                ],
+                syntax: 'map(function, iterable, *more_iterables)',
+                code: `speeds_mph = [155.0, 186.0, 211.0]\n# Convert MPH telemetry readings to KM/H\nspeeds_kmh = list(map(lambda mph: round(mph * 1.60934, 1), speeds_mph))\nprint(f"Top Speeds (km/h): {speeds_kmh}")`,
+                output: `Top Speeds (km/h): [249.4, 299.3, 339.6]`
+            },
+            {
+                id: 'builtin-filter',
+                category: 'builtin',
+                name: 'filter()',
+                complexity: 'O(1) Lazy Iterator',
+                mutability: 'Yields Matching Items',
+                bullets: [
+                    'Constructs a lazy iterator from those elements of iterable for which the predicate function returns a truthy value.',
+                    'None Predicate Trick: Passing None as the first argument—filter(None, iterable)—automatically strips out all falsy values ("", 0, None, [], False)!',
+                    'Like map() and zip(), a filter iterator is exhausted after a single pass.'
+                ],
+                syntax: 'filter(function_or_None, iterable)',
+                code: `nurburgring_laps_sec = [404.8, 418.2, 435.9, 398.5, 452.0]\n# Filter sub-7-minute laps (< 420 seconds)\nsub_7_min = list(filter(lambda sec: sec < 420.0, nurburgring_laps_sec))\nprint(f"Sub-7-Minute Ring Laps (sec): {sub_7_min}")`,
+                output: `Sub-7-Minute Ring Laps (sec): [404.8, 418.2, 398.5]`
+            },
+            {
+                id: 'builtin-sorted',
+                category: 'builtin',
+                name: 'sorted()',
+                complexity: 'O(n log n)',
+                mutability: 'Returns New list',
+                bullets: [
+                    'Accepts ANY iterable (tuple, set, dict, string, generator, list) and returns a brand-new sorted Python list without modifying the original data.',
+                    'Exam Contrast (sorted() vs list.sort()): list.sort() works ONLY on lists, mutates in-place, and returns None; sorted(iterable) works on any iterable and returns a new list.',
+                    'Supports key=callable and reverse=True just like list.sort().'
+                ],
+                syntax: 'sorted(iterable, /, *, key=None, reverse=False)',
+                code: `suv_clearance_mm = {"Defender 110": 291, "Land Cruiser": 235, "Porsche Cayenne GT": 190}\nranked_offroad = sorted(suv_clearance_mm.items(), key=lambda x: x[1], reverse=True)\nprint(f"Off-Road Clearance Ranking: {ranked_offroad}")`,
+                output: `Off-Road Clearance Ranking: [('Defender 110', 291), ('Land Cruiser', 235), ('Porsche Cayenne GT', 190)]`
+            },
+            {
+                id: 'builtin-reversed',
+                category: 'builtin',
+                name: 'reversed()',
+                complexity: 'O(1) Lazy Iterator',
+                mutability: 'Returns Reverse Iterator',
+                bullets: [
+                    'Returns a lazy reverse iterator over a sequence (list, tuple, string, range, or dict keys in Python 3.8+) without copying or mutating the original sequence.',
+                    'Requirement: The argument must be a sequence with a known length (__len__) and indexing (__getitem__), or implement __reversed__(). Sets cannot be passed to reversed()!',
+                    'To join a reversed string back into text, use "".join(reversed(my_str)) or my_str[::-1].'
+                ],
+                syntax: 'reversed(seq)',
+                code: `monaco_tunnel_run = ["Portier", "Tunnel", "Nouvelle Chicane", "Tabac"]\nbacktrack = list(reversed(monaco_tunnel_run))\nprint(f"Reverse Track Walk: {backtrack}")`,
+                output: `Reverse Track Walk: ['Tabac', 'Nouvelle Chicane', 'Tunnel', 'Portier']`
+            },
+            {
+                id: 'builtin-type',
+                category: 'builtin',
+                name: 'type()',
+                complexity: 'O(1)',
+                mutability: 'Returns Type Class',
+                bullets: [
+                    'Returns the exact class/type object of an argument (e.g., <class "int">, <class "list">, <class "dict">).',
+                    'Debugging vs Production: While type(x) is great for interactive inspection, prefer isinstance(x, Class) for type-checking in code because type(x) == ParentClass ignores inheritance!',
+                    'Fun Python Fact: Calling type(name, bases, dict) with 3 arguments dynamically creates a brand-new class at runtime!'
+                ],
+                syntax: 'type(object)',
+                code: `boost_bar = 1.45\ncoords = (50.3356, 6.9475)  # Nürburgring GPS\nprint(f"boost_bar is {type(boost_bar).__name__} | coords is {type(coords).__name__}")`,
+                output: `boost_bar is float | coords is tuple`
+            },
+            {
+                id: 'builtin-isinstance',
+                category: 'builtin',
+                name: 'isinstance()',
+                complexity: 'O(1)',
+                mutability: 'Returns bool',
+                bullets: [
+                    'Returns True if the object is an instance of the specified class (or any subclass thereof), or a tuple of candidate classes.',
+                    'Accepts a Tuple of Types: Write isinstance(val, (int, float)) to cleanly verify if a telemetry reading is any numeric scalar.',
+                    'Famous Python Quirk: Because bool inherits from int in Python, isinstance(True, int) evaluates to True!'
+                ],
+                syntax: 'isinstance(object, classinfo_or_tuple_of_types)',
+                code: `telemetry_readings = [298, 1.35, "PIT_IN", 8400]\nnumeric_only = [x for x in telemetry_readings if isinstance(x, (int, float))]\nprint(f"Validated Numeric Sensors: {numeric_only}")`,
+                output: `Validated Numeric Sensors: [298, 1.35, 8400]`
+            },
+            {
+                id: 'builtin-sum',
+                category: 'builtin',
+                name: 'sum()',
+                complexity: 'O(n)',
+                mutability: 'Returns Numeric Sum',
+                bullets: [
+                    'Sums the numeric items of an iterable from left to right and adds the optional start value (defaults to 0).',
+                    'Boolean Counting Trick: Because True == 1 and False == 0, you can count how many items satisfy a condition using a generator: sum(lap < 100 for lap in laps)!',
+                    'Note: Python explicitly blocks sum(["a", "b"], "") for strings—raises TypeError and reminds you to use "".join(seq) instead.'
+                ],
+                syntax: 'sum(iterable, /, start=0)',
+                code: `pit_stop_splits_sec = [2.15, 18.40, 1.95]  # Jack up, Tire change, Drop\npit_lane_penalty_sec = 5.0\ntotal_pit_loss = sum(pit_stop_splits_sec, start=pit_lane_penalty_sec)\nprint(f"Total Pit Stop Time (with 5s penalty): {total_pit_loss:.2f}s")`,
+                output: `Total Pit Stop Time (with 5s penalty): 27.50s`
+            },
+            {
+                id: 'builtin-min',
+                category: 'builtin',
+                name: 'min()',
+                complexity: 'O(n)',
+                mutability: 'Returns Minimum Item',
+                bullets: [
+                    'Returns the smallest item in an iterable, or the smallest of two or more positional arguments.',
+                    'Key & Default Parameters: Pass key=fn to customize comparison (e.g., finding the fastest lap dict), and pass default=val so an empty iterable returns default instead of raising ValueError.',
+                    'In motorsports telemetry, min(lap_times) always identifies the Purple Fastest Lap!'
+                ],
+                syntax: 'min(iterable, *, key=None, default=...)  # or min(arg1, arg2, *args)',
+                code: `qualifying_times = {"GT-R R34": 114.2, "911 GT3 RS": 108.6, "RX-7 FD": 115.8}\npole_sitter = min(qualifying_times, key=qualifying_times.get)\nprint(f"Pole Position: {pole_sitter} ({qualifying_times[pole_sitter]}s)")`,
+                output: `Pole Position: 911 GT3 RS (108.6s)`
+            },
+            {
+                id: 'builtin-max',
+                category: 'builtin',
+                name: 'max()',
+                complexity: 'O(n)',
+                mutability: 'Returns Maximum Item',
+                bullets: [
+                    'Returns the largest item in an iterable, or the largest of two or more positional arguments.',
+                    'Like min(), supports key=callable for custom extraction and default=fallback for safe handling of empty sequences.',
+                    'Useful for clamping values from below: effective_rpm = max(idle_rpm, current_rpm).'
+                ],
+                syntax: 'max(iterable, *, key=None, default=...)  # or max(arg1, arg2, *args)',
+                code: `speed_trap_kmh = [("Tokyo C1", "Supra MK4", 318), ("Kemmel", "GT3 RS", 296), ("Wangan", "GT-R R34", 328)]\nfastest_trap = max(speed_trap_kmh, key=lambda run: run[2])\nprint(f"Top Speed Trap Record: {fastest_trap[1]} @ {fastest_trap[2]} km/h ({fastest_trap[0]})")`,
+                output: `Top Speed Trap Record: GT-R R34 @ 328 km/h (Wangan)`
+            },
+            {
+                id: 'builtin-abs',
+                category: 'builtin',
+                name: 'abs()',
+                complexity: 'O(1)',
+                mutability: 'Returns Magnitude',
+                bullets: [
+                    'Returns the absolute value (non-negative distance from zero) of an integer or float, or the magnitude sqrt(a² + b²) of a complex number.',
+                    'Preserves input type: abs(-42) returns int 42, whereas abs(-42.5) returns float 42.5.',
+                    'Essential for computing unsigned delta differences between two lap times: abs(driver_a_lap - driver_b_lap).'
+                ],
+                syntax: 'abs(x)',
+                code: `target_pace_sec = 92.500\nactual_lap_sec = 92.185\nlap_gap = abs(actual_lap_sec - target_pace_sec)\nprint(f"Absolute Pace Deviation: {lap_gap:.3f} seconds")`,
+                output: `Absolute Pace Deviation: 0.315 seconds`
+            },
+            {
+                id: 'builtin-round',
+                category: 'builtin',
+                name: 'round()',
+                complexity: 'O(1)',
+                mutability: 'Returns int or float',
+                bullets: [
+                    'Rounds a number to ndigits precision after the decimal point (returns an int if ndigits is omitted or None).',
+                    'Banker’s Rounding (Top CS Exam Question!): Python 3 uses round-half-to-even! Exactly halfway values (.5) round to the nearest EVEN integer: round(2.5) -> 2, and round(3.5) -> 4!',
+                    'Negative ndigits: You can pass negative ndigits like round(8462, -2) to round to the nearest hundred (8500 RPM).'
+                ],
+                syntax: 'round(number, ndigits=None)',
+                code: `raw_sector = 34.84591\n# Notice Banker's Rounding on .5 values:\nprint(f"Sector (3 dec): {round(raw_sector, 3)} | round(2.5)={round(2.5)}, round(3.5)={round(3.5)}")`,
+                output: `Sector (3 dec): 34.846 | round(2.5)=2, round(3.5)=4`
+            },
+            {
+                id: 'builtin-all',
+                category: 'builtin',
+                name: 'all()',
+                complexity: 'O(n) Short-Circuits',
+                mutability: 'Returns bool',
+                bullets: [
+                    'Returns True if ALL elements in the iterable are truthy (or if the iterable is completely empty!).',
+                    'Short-Circuit Evaluation: Stops iterating and immediately returns False the instant it encounters the very first falsy element.',
+                    'Vacuous Truth (Exam Trap): all([]) on an empty list returns True!'
+                ],
+                syntax: 'all(iterable)',
+                code: `tire_temps_c = [92, 95, 89, 91]  # Optimal slick window >= 85°C\ntires_up_to_temp = all(temp >= 85 for temp in tire_temps_c)\nprint(f"All 4 Tires in Optimal Grip Window: {tires_up_to_temp} | Empty all([]): {all([])}")`,
+                output: `All 4 Tires in Optimal Grip Window: True | Empty all([]): True`
+            },
+            {
+                id: 'builtin-any',
+                category: 'builtin',
+                name: 'any()',
+                complexity: 'O(n) Short-Circuits',
+                mutability: 'Returns bool',
+                bullets: [
+                    'Returns True if AT LEAST ONE element in the iterable is truthy; returns False if all elements are falsy or if the iterable is empty.',
+                    'Short-Circuit Evaluation: Immediately halts and returns True upon hitting the first truthy condition—great for scanning large telemetry streams for an anomaly.',
+                    'Empty Case: Unlike all([]), calling any([]) on an empty list returns False.'
+                ],
+                syntax: 'any(iterable)',
+                code: `cylinder_knock_counts = [0, 0, 3, 0, 0, 0]  # 6-cylinder RB26DETT knock sensors\nengine_knock_detected = any(count > 0 for count in cylinder_knock_counts)\nprint(f"ECU Knock Warning Triggered: {engine_knock_detected}")`,
+                output: `ECU Knock Warning Triggered: True`
+            }
+        ];
+
+        // =========================================================================
+        // APPLICATION STATE & INITIALIZATION
+        // =========================================================================
+        let currentTheme = 'dark';
+        let currentCategoryFilter = 'all';
+        let allNotesExpanded = false;
+
+        // =========================================================================
+        // DUAL-FONT ENGINE LIBRARY & PRESETS (OFFLINE + GOOGLE FONTS)
+        // =========================================================================
+        const FONT_LIBRARY = {
+            // 100% Offline Built-In System Fonts
+            'Verdana': { label: 'Verdana (Offline System)', stack: "'Verdana', Geneva, Tahoma, sans-serif", offline: true },
+            'Agency FB': { label: 'Agency FB / Impact (Offline)', stack: "'Agency FB', 'Bahnschrift', 'Impact', 'Arial Narrow', sans-serif", offline: true },
+            'Arial': { label: 'Arial / Helvetica (Offline System)', stack: "Arial, 'Helvetica Neue', Helvetica, sans-serif", offline: true },
+            'Times New Roman': { label: 'Times New Roman (Offline Serif)', stack: "'Times New Roman', Times, Georgia, serif", offline: true },
+            'Georgia': { label: 'Georgia (Offline Editorial Serif)', stack: "Georgia, 'Times New Roman', Times, serif", offline: true },
+            'Trebuchet MS': { label: 'Trebuchet MS (Offline Humanist)', stack: "'Trebuchet MS', 'Lucida Sans Unicode', Arial, sans-serif", offline: true },
+            'BJ Cree': { label: 'BJ Cree / Gadugi (Offline System)', stack: "'BJ Cree', 'BJCree', 'Gadugi', 'Euphemia', 'Euphemia UCAS', 'Verdana', sans-serif", offline: true },
+
+            // Requested Google Fonts with Graceful Offline Fallbacks
+            'Chakra Petch': { label: 'Chakra Petch (Telemetry / Sci-Fi)', stack: "'Chakra Petch', 'Bahnschrift', 'Trebuchet MS', sans-serif", offline: false },
+            'Roboto': { label: 'Roboto (Clean Neo-Grotesque)', stack: "'Roboto', 'Segoe UI', Arial, sans-serif", offline: false },
+            'Alata': { label: 'Alata (Calm Geometric Sans)', stack: "'Alata', 'Trebuchet MS', Verdana, sans-serif", offline: false },
+            'Sniglet': { label: 'Sniglet (Fun Rounded Display)', stack: "'Sniglet', 'Comic Sans MS', 'Trebuchet MS', sans-serif", offline: false },
+            'Special Elite': { label: 'Special Elite (Vintage Typewriter)', stack: "'Special Elite', 'Courier New', Courier, monospace", offline: false },
+            'Quantico': { label: 'Quantico (Pit-Wall Tactical)', stack: "'Quantico', 'Bahnschrift', Arial, sans-serif", offline: false },
+            'Audiowide': { label: 'Audiowide (Apex Digital Techno)', stack: "'Audiowide', 'Impact', 'Arial Black', sans-serif", offline: false },
+            'Aldrich': { label: 'Aldrich (Sim-Rig Gauge Sans)', stack: "'Aldrich', 'Tahoma', Geneva, sans-serif", offline: false },
+            'Geo': { label: 'Geo (Retro Geometric Terminal)', stack: "'Geo', 'Consolas', 'Lucida Console', monospace", offline: false },
+            'Iceberg': { label: 'Iceberg (Angular Endurance)', stack: "'Iceberg', 'Trebuchet MS', Impact, sans-serif", offline: false },
+            'Michroma': { label: 'Michroma (Widebody JDM Badge)', stack: "'Michroma', 'Arial Black', Gadget, sans-serif", offline: false },
+            'Silkscreen': { label: 'Silkscreen (8-Bit Arcade Pixel)', stack: "'Silkscreen', 'Courier New', monospace", offline: false }
+        };
+
+        const FONT_COMBO_PRESETS = {
+            'offline-classic': { display: 'Agency FB', body: 'Verdana' },
+            'offline-modern': { display: 'Trebuchet MS', body: 'Arial' },
+            'offline-serif': { display: 'Georgia', body: 'Times New Roman' },
+            'offline-cree': { display: 'BJ Cree', body: 'Verdana' },
+            'hud-chakra': { display: 'Chakra Petch', body: 'Roboto' },
+            'apex-audiowide': { display: 'Audiowide', body: 'Alata' },
+            'pit-quantico': { display: 'Quantico', body: 'Roboto' },
+            'jdm-michroma': { display: 'Michroma', body: 'Alata' },
+            'sim-aldrich': { display: 'Aldrich', body: 'Roboto' },
+            'endurance-iceberg': { display: 'Iceberg', body: 'Alata' },
+            'retro-silkscreen': { display: 'Silkscreen', body: 'Geo' },
+            'paddock-typewriter': { display: 'Special Elite', body: 'Roboto' },
+            'playful-sniglet': { display: 'Sniglet', body: 'Alata' }
+        };
+
+        let typoState = {
+            preset: 'offline-classic',
+            displayFont: 'Agency FB',
+            bodyFont: 'Verdana',
+            scale: 1.0,
+            bodyWeight: '400',
+            displayWeight: '700'
+        };
+
+        function populateFontDropdowns() {
+            const displaySelect = document.getElementById('primaryDisplayFontSelect');
+            const bodySelect = document.getElementById('secondaryBodyFontSelect');
+            if (!displaySelect || !bodySelect) return;
+
+            let offlineOptions = '<optgroup label="📡 Offline System Fonts">';
+            let googleOptions = '<optgroup label="🌐 Google Fonts (With Offline Fallback)">';
+
+            Object.entries(FONT_LIBRARY).forEach(([key, meta]) => {
+                const opt = `<option value="${key}">${meta.label}</option>`;
+                if (meta.offline) {
+                    offlineOptions += opt;
+                } else {
+                    googleOptions += opt;
+                }
+            });
+
+            offlineOptions += '</optgroup>';
+            googleOptions += '</optgroup>';
+
+            displaySelect.innerHTML = offlineOptions + googleOptions;
+            bodySelect.innerHTML = offlineOptions + googleOptions;
+        }
+
+        function updateNetworkFontBadge() {
+            const badge = document.getElementById('fontNetworkStatusBadge');
+            if (!badge) return;
+            if (navigator.onLine) {
+                badge.textContent = '● ONLINE (ALL FONTS LIVE)';
+                badge.style.backgroundColor = 'rgba(16, 185, 129, 0.15)';
+                badge.style.color = '#10b981';
+                badge.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+            } else {
+                badge.textContent = '⚡ OFFLINE (SYSTEM FALLBACK)';
+                badge.style.backgroundColor = 'rgba(245, 158, 11, 0.15)';
+                badge.style.color = '#f59e0b';
+                badge.style.borderColor = 'rgba(245, 158, 11, 0.35)';
+            }
+        }
+
+        function toggleTypoPopover(e) {
+            if (e) e.stopPropagation();
+            const panel = document.getElementById('typoPopoverPanel');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            updateNetworkFontBadge();
+        }
+
+        function applyTypographyState() {
+            const root = document.documentElement;
+            const displayMeta = FONT_LIBRARY[typoState.displayFont] || FONT_LIBRARY['Agency FB'];
+            const bodyMeta = FONT_LIBRARY[typoState.bodyFont] || FONT_LIBRARY['Verdana'];
+
+            root.style.setProperty('--font-display', displayMeta.stack);
+            root.style.setProperty('--font-body', bodyMeta.stack);
+            root.style.setProperty('--font-scale', typoState.scale);
+            root.style.setProperty('--body-weight', typoState.bodyWeight);
+            root.style.setProperty('--display-weight', typoState.displayWeight);
+
+            // Sync UI dropdowns and labels
+            const presetSelect = document.getElementById('fontComboPresetSelect');
+            const displaySelect = document.getElementById('primaryDisplayFontSelect');
+            const bodySelect = document.getElementById('secondaryBodyFontSelect');
+            const scaleSlider = document.getElementById('fontScaleSlider');
+            const scaleLabel = document.getElementById('fontSizeValueLabel');
+            const summaryText = document.getElementById('activeFontSummaryText');
+            const heroBadge = document.getElementById('heroFontBadge');
+
+            if (presetSelect) presetSelect.value = typoState.preset;
+            if (displaySelect) displaySelect.value = typoState.displayFont;
+            if (bodySelect) bodySelect.value = typoState.bodyFont;
+            if (scaleSlider) scaleSlider.value = typoState.scale;
+            if (scaleLabel) scaleLabel.textContent = `${Math.round(typoState.scale * 100)}%`;
+            if (summaryText) summaryText.textContent = `Active: ${typoState.displayFont} + ${typoState.bodyFont}`;
+            if (heroBadge) heroBadge.textContent = `DUAL-FONT: ${typoState.displayFont.toUpperCase()} + ${typoState.bodyFont.toUpperCase()}`;
+
+            // Highlight active weight buttons
+            document.querySelectorAll('.bweight-btn').forEach(btn => {
+                const active = btn.getAttribute('data-bweight') === String(typoState.bodyWeight);
+                btn.style.backgroundColor = active ? 'var(--accent-primary)' : 'var(--bg-primary)';
+                btn.style.color = active ? '#ffffff' : 'var(--text-secondary)';
+                btn.style.borderColor = active ? 'var(--accent-primary)' : 'var(--border-color)';
+            });
+
+            document.querySelectorAll('.dweight-btn').forEach(btn => {
+                const active = btn.getAttribute('data-dweight') === String(typoState.displayWeight);
+                btn.style.backgroundColor = active ? 'var(--accent-primary)' : 'var(--bg-primary)';
+                btn.style.color = active ? '#ffffff' : 'var(--text-secondary)';
+                btn.style.borderColor = active ? 'var(--accent-primary)' : 'var(--border-color)';
+            });
+
+            // Persist for offline reload
+            try {
+                localStorage.setItem('pyTelemetryTypoState', JSON.stringify(typoState));
+            } catch (err) {}
+        }
+
+        function applyFontComboPreset(presetKey) {
+            if (presetKey === 'custom') return;
+            const combo = FONT_COMBO_PRESETS[presetKey];
+            if (!combo) return;
+            typoState.preset = presetKey;
+            typoState.displayFont = combo.display;
+            typoState.bodyFont = combo.body;
+            applyTypographyState();
+        }
+
+        function applyCustomDualFonts() {
+            const displaySelect = document.getElementById('primaryDisplayFontSelect');
+            const bodySelect = document.getElementById('secondaryBodyFontSelect');
+            if (!displaySelect || !bodySelect) return;
+
+            typoState.displayFont = displaySelect.value;
+            typoState.bodyFont = bodySelect.value;
+
+            // Check if the chosen pair matches a known preset
+            let matchedPreset = 'custom';
+            Object.entries(FONT_COMBO_PRESETS).forEach(([key, pair]) => {
+                if (pair.display === typoState.displayFont && pair.body === typoState.bodyFont) {
+                    matchedPreset = key;
+                }
+            });
+            typoState.preset = matchedPreset;
+            applyTypographyState();
+        }
+
+        function updateFontScale(val) {
+            const parsed = Math.min(1.25, Math.max(0.85, parseFloat(val) || 1.0));
+            typoState.scale = Number(parsed.toFixed(2));
+            applyTypographyState();
+        }
+
+        function stepFontScale(delta) {
+            updateFontScale(typoState.scale + delta);
+        }
+
+        function updateBodyWeight(weight) {
+            typoState.bodyWeight = weight;
+            applyTypographyState();
+        }
+
+        function updateDisplayWeight(weight) {
+            typoState.displayWeight = weight;
+            applyTypographyState();
+        }
+
+        function resetTypographyDefaults() {
+            typoState = {
+                preset: 'offline-classic',
+                displayFont: 'Agency FB',
+                bodyFont: 'Verdana',
+                scale: 1.0,
+                bodyWeight: '400',
+                displayWeight: '700'
+            };
+            applyTypographyState();
+        }
+
+        function loadSavedTypography() {
+            try {
+                const raw = localStorage.getItem('pyTelemetryTypoState');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    typoState = { ...typoState, ...parsed };
+                }
+            } catch (err) {}
+            applyTypographyState();
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        // Lightweight Python Syntax Highlighter for the Example Block
+        function highlightPython(rawCode) {
+            const lines = rawCode.split('\n');
+            return lines.map(line => {
+                // Separate trailing comment if present (outside quotes)
+                let codePart = line;
+                let commentPart = '';
+                const commentIdx = line.indexOf('#');
+                if (commentIdx !== -1 && !line.slice(0, commentIdx).includes('"#' )) {
+                    codePart = line.slice(0, commentIdx);
+                    commentPart = `<span class="syn-com">${escapeHtml(line.slice(commentIdx))}</span>`;
+                }
+
+                // Tokenize strings and code safely
+                let escaped = escapeHtml(codePart);
+
+                // Highlight strings ("..." or '...')
+                escaped = escaped.replace(/(f?&quot;.*?&quot;|f?'[^']*')/g, '<span class="syn-str">$1</span>');
+
+                // Highlight keywords
+                escaped = escaped.replace(/\b(import|from|for|in|if|else|lambda|return|True|False|None|and|or|not)\b/g, '<span class="syn-kw">$1</span>');
+
+                // Highlight standalone numbers
+                escaped = escaped.replace(/\b(\d+(\.\d+)?)\b/g, '<span class="syn-num">$1</span>');
+
+                return escaped + commentPart;
+            }).join('\n');
+        }
+
+        // Render Quick-Access Hyperlink Index (The Paddock Index)
+        function renderPaddockIndex() {
+            const container = document.getElementById('QuickIndexContainer');
+            let html = '';
+
+            CATEGORIES_META.forEach(cat => {
+                const methods = PYTHON_METHODS_DATA.filter(m => m.category === cat.id);
+                html += `
+                    <div class="rounded p-3.5 border flex flex-col justify-between" style="background-color: var(--bg-primary); border-color: var(--border-color);">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b" style="border-color: var(--border-color);">
+                                <a href="#cat-${cat.id}" class="font-agency text-base font-bold tracking-wider hover:underline flex items-center gap-1.5" style="color: var(--accent-primary);">
+                                    <span>${cat.icon}</span>
+                                    <span>${cat.number}. ${cat.title}</span>
+                                </a>
+                                <span class="text-[11px] font-agency px-2 py-0.5 rounded font-bold" style="background-color: var(--accent-badge); color: var(--accent-badge-text);">
+                                    ${methods.length} METHODS
+                                </span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 mt-2">
+                                ${methods.map(m => `
+                                    <a href="#${m.id}" class="anchor-chip px-2 py-0.5 rounded font-mono-code text-xs font-medium">
+                                        ${escapeHtml(m.name)}
+                                    </a>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Render All Method Cards Grouped by Category
+        function renderMethodCards() {
+            const master = document.getElementById('methodsMasterContainer');
+            let html = '';
+
+            CATEGORIES_META.forEach(cat => {
+                const methods = PYTHON_METHODS_DATA.filter(m => m.category === cat.id);
+
+                html += `
+                    <section id="cat-${cat.id}" data-category-section="${cat.id}" class="category-anchor">
+                        <!-- Category Header Banner -->
+                        <div class="paddock-box rounded-lg p-4 mb-6 border-l-8" style="border-left-color: var(--accent-primary);">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div class="flex items-center gap-3">
+                                    <span class="font-agency text-3xl sm:text-4xl font-bold px-3 py-1 rounded text-white" style="background-color: var(--accent-primary);">
+                                        ${cat.number}
+                                    </span>
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <h2 class="font-agency text-2xl sm:text-3xl font-bold tracking-wider">${cat.title}</h2>
+                                            <span class="text-xs px-2 py-0.5 rounded font-agency tracking-widest font-bold" style="background-color: var(--accent-badge); color: var(--accent-badge-text);">
+                                                ${cat.badge}
+                                            </span>
+                                        </div>
+                                        <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">${cat.subtitle}</p>
+                                    </div>
+                                </div>
+                                <a href="#paddock-index" class="text-xs font-agency tracking-wider hover:underline self-start sm:self-center" style="color: var(--accent-primary);">
+                                    ↑ PADDOCK INDEX
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Cards List -->
+                        <div class="space-y-2">
+                            ${methods.map((m, idx) => `
+                                <article 
+                                    id="${m.id}" 
+                                    data-method-card="${m.id}"
+                                    data-category="${m.category}"
+                                    data-searchable="${escapeHtml((m.name + ' ' + m.complexity + ' ' + m.mutability + ' ' + m.bullets.join(' ') + ' ' + m.code + ' ' + m.output).toLowerCase())}"
+                                    class="method-anchor"
+                                >
+                                    <div class="telemetry-card rounded-lg p-5">
+                                        
+                                        <!-- Method Name + Badges Row -->
+                                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b" style="border-color: var(--border-color);">
+                                            <div class="flex items-center gap-3">
+                                                <a href="#${m.id}" class="font-agency text-2xl sm:text-3xl font-bold tracking-wide hover:underline" style="color: var(--accent-primary);">
+                                                    ${escapeHtml(m.name)}
+                                                </a>
+                                                <span class="text-xs font-agency tracking-wider px-2 py-0.5 rounded border" style="background-color: var(--bg-tertiary); border-color: var(--border-color); color: var(--text-secondary);">
+                                                    ${cat.title.split(' ')[0]}
+                                                </span>
+                                            </div>
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <span class="text-xs font-agency tracking-widest px-2.5 py-0.5 rounded font-bold" style="background-color: var(--accent-badge); color: var(--accent-badge-text);" title="Time Complexity">
+                                                    ⏱️ TIME: ${escapeHtml(m.complexity)}
+                                                </span>
+                                                <span class="text-xs font-agency tracking-widest px-2.5 py-0.5 rounded border font-bold" style="background-color: var(--bg-primary); border-color: var(--border-color); color: var(--text-primary);" title="Return Value & Mutability">
+                                                    ⚙️ ${escapeHtml(m.mutability)}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <!-- 1-3 Solid Bullet Points with Interactive "Read more" Button -->
+                                        <div class="mb-4">
+                                            <ul class="space-y-2 text-xs sm:text-sm" style="color: var(--text-primary);">
+                                                <li class="flex items-start gap-2">
+                                                    <span class="font-bold mt-0.5" style="color: var(--accent-primary);">▸</span>
+                                                    <span>${escapeHtml(m.bullets[0])}</span>
+                                                </li>
+                                            </ul>
+
+                                            <!-- Hidden Bullet Points 2 & 3 -->
+                                            <ul id="more-${m.id}" class="extra-bullets hidden space-y-2 text-xs sm:text-sm mt-2 pt-2 border-t border-dashed" style="color: var(--text-secondary); border-color: var(--border-color);">
+                                                <li class="flex items-start gap-2">
+                                                    <span class="font-bold mt-0.5" style="color: var(--accent-secondary);">▸</span>
+                                                    <span>${escapeHtml(m.bullets[1])}</span>
+                                                </li>
+                                                <li class="flex items-start gap-2">
+                                                    <span class="font-bold mt-0.5" style="color: var(--accent-secondary);">▸</span>
+                                                    <span>${escapeHtml(m.bullets[2])}</span>
+                                                </li>
+                                            </ul>
+
+                                            <button 
+                                                onclick="toggleReadMore('${m.id}')" 
+                                                id="btn-more-${m.id}"
+                                                class="read-more-btn mt-2.5 px-3 py-1 rounded text-xs font-agency tracking-wider font-bold border transition hover:opacity-90 inline-flex items-center gap-1"
+                                                style="background-color: var(--bg-tertiary); border-color: var(--border-color); color: var(--accent-primary);"
+                                            >
+                                                Read more (Exam Nuances &amp; Edge Cases) ▾
+                                            </button>
+                                        </div>
+
+                                        <!-- Syntax Block -->
+                                        <div class="mb-4 rounded p-3 border" style="background-color: var(--bg-primary); border-color: var(--border-color);">
+                                            <div class="flex items-center justify-between mb-1">
+                                                <span class="font-agency text-xs tracking-widest font-bold" style="color: var(--text-muted);">SYNTAX SIGNATURE :</span>
+                                                <span class="text-[10px] font-mono-code" style="color: var(--text-muted);">Python 3.x</span>
+                                            </div>
+                                            <pre class="font-mono-code text-xs sm:text-sm overflow-x-auto font-bold" style="color: var(--accent-primary);"><code>${escapeHtml(m.syntax)}</code></pre>
+                                        </div>
+
+                                        <!-- Example & IDE Output Grid -->
+                                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                                            
+                                            <!-- Example Code Snippet (7 cols on desktop) -->
+                                            <div class="lg:col-span-7 rounded overflow-hidden border flex flex-col" style="background-color: var(--code-bg); border-color: var(--border-color);">
+                                                <div class="px-3 py-1.5 flex items-center justify-between border-b" style="background-color: var(--term-header); border-color: var(--border-color);">
+                                                    <div class="flex items-center gap-2">
+                                                        <span class="font-agency text-xs tracking-widest font-bold text-amber-400">EXAMPLE // TELEMETRY_SIM.PY</span>
+                                                    </div>
+                                                    <button 
+                                                        onclick="copyCode('${m.id}')" 
+                                                        id="copy-btn-${m.id}"
+                                                        class="text-[11px] font-agency tracking-wider px-2 py-0.5 rounded border border-slate-600 text-slate-200 hover:bg-slate-700 transition"
+                                                    >
+                                                        📋 COPY CODE
+                                                    </button>
+                                                </div>
+                                                <pre class="p-3.5 font-mono-code text-xs sm:text-[13px] overflow-x-auto leading-relaxed flex-grow" style="color: var(--code-text);"><code>${highlightPython(m.code)}</code></pre>
+                                                <textarea id="raw-code-${m.id}" class="hidden">${m.code}</textarea>
+                                            </div>
+
+                                            <!-- VS Code / PyCharm Styled Terminal Output (5 cols on desktop) -->
+                                            <div class="lg:col-span-5 rounded overflow-hidden border flex flex-col" style="background-color: var(--term-bg); border-color: var(--border-color);">
+                                                <div class="px-3 py-1.5 flex items-center justify-between border-b" style="background-color: var(--term-header); border-color: var(--border-color);">
+                                                    <div class="flex items-center gap-1.5">
+                                                        <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span>
+                                                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500 inline-block"></span>
+                                                        <span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span>
+                                                        <span class="font-agency text-xs tracking-widest font-bold text-slate-300 ml-1.5">OUTPUT // IDE TERMINAL</span>
+                                                    </div>
+                                                    <span class="text-[10px] font-mono-code text-slate-400">zsh • python3</span>
+                                                </div>
+                                                <div class="p-3.5 font-mono-code text-xs sm:text-[13px] overflow-x-auto flex-grow flex flex-col justify-between">
+                                                    <div>
+                                                        <div class="text-[11px] text-slate-500 mb-1 select-none">$ python3 -u telemetry_sim.py</div>
+                                                        <pre class="whitespace-pre-wrap break-words font-semibold" style="color: var(--term-text);">${escapeHtml(m.output)}</pre>
+                                                    </div>
+                                                    <div class="text-[10px] text-slate-500 mt-3 pt-1.5 border-t border-slate-800/80 select-none">
+                                                        Process finished with exit code 0
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Delineating Border Line Between Methods -->
+                                    <div class="method-divider"></div>
+                                </article>
+                            `).join('')}
+                        </div>
+                    </section>
+                `;
+            });
+
+            master.innerHTML = html;
+        }
+
+        // =========================================================================
+        // INTERACTIVE CONTROLS: READ MORE, COPY CODE, THEME SWITCHER, SEARCH
+        // =========================================================================
+        function toggleReadMore(methodId) {
+            const listEl = document.getElementById(`more-${methodId}`);
+            const btnEl = document.getElementById(`btn-more-${methodId}`);
+            if (!listEl || !btnEl) return;
+
+            const isHidden = listEl.classList.contains('hidden');
+            if (isHidden) {
+                listEl.classList.remove('hidden');
+                btnEl.innerHTML = 'Show less ▴';
+            } else {
+                listEl.classList.add('hidden');
+                btnEl.innerHTML = 'Read more (Exam Nuances &amp; Edge Cases) ▾';
+            }
+        }
+
+        function toggleAllBulletNotes() {
+            allNotesExpanded = !allNotesExpanded;
+            const extraLists = document.querySelectorAll('.extra-bullets');
+            const buttons = document.querySelectorAll('.read-more-btn');
+            const masterBtnText = document.getElementById('toggleAllNotesText');
+
+            extraLists.forEach(el => {
+                if (allNotesExpanded) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            buttons.forEach(btn => {
+                btn.innerHTML = allNotesExpanded
+                    ? 'Show less ▴'
+                    : 'Read more (Exam Nuances &amp; Edge Cases) ▾';
+            });
+
+            masterBtnText.textContent = allNotesExpanded
+                ? '▴ COLLAPSE ALL NOTES'
+                : '▾ EXPAND ALL NOTES';
+        }
+
+        function copyCode(methodId) {
+            const rawTextarea = document.getElementById(`raw-code-${methodId}`);
+            const copyBtn = document.getElementById(`copy-btn-${methodId}`);
+            if (!rawTextarea || !copyBtn) return;
+
+            rawTextarea.classList.remove('hidden');
+            rawTextarea.select();
+            try {
+                document.execCommand('copy');
+                copyBtn.textContent = '✓ COPIED TO ECU!';
+                copyBtn.classList.add('bg-emerald-700', 'text-white');
+                setTimeout(() => {
+                    copyBtn.textContent = '📋 COPY CODE';
+                    copyBtn.classList.remove('bg-emerald-700', 'text-white');
+                }, 1800);
+            } catch (e) {
+                copyBtn.textContent = 'COPY FAILED';
+            }
+            rawTextarea.classList.add('hidden');
+        }
+
+        // 3-Way Theme Switcher (Daylight Spec, Midnight Tokyo, Pit Wall HUD)
+        function setTheme(themeName) {
+            currentTheme = themeName;
+            document.documentElement.setAttribute('data-theme', themeName);
+
+            const themes = ['light', 'dark', 'telemetry'];
+            themes.forEach(t => {
+                const btn = document.getElementById(`btn-theme-${t}`);
+                if (!btn) return;
+                if (t === themeName) {
+                    btn.style.backgroundColor = 'var(--accent-primary)';
+                    btn.style.color = '#ffffff';
+                    btn.classList.add('font-bold');
+                } else {
+                    btn.style.backgroundColor = 'transparent';
+                    btn.style.color = 'var(--text-secondary)';
+                    btn.classList.remove('font-bold');
+                }
+            });
+
+            // Update mobile indicator
+            const mobileIcon = document.getElementById('theme-icon-mobile');
+            const mobileLabel = document.getElementById('theme-label-mobile');
+            if (themeName === 'light') {
+                mobileIcon.textContent = '☀️';
+                mobileLabel.textContent = 'DAYLIGHT SPEC';
+            } else if (themeName === 'dark') {
+                mobileIcon.textContent = '🌙';
+                mobileLabel.textContent = 'MIDNIGHT TOKYO';
+            } else {
+                mobileIcon.textContent = '🏁';
+                mobileLabel.textContent = 'PIT WALL HUD';
+            }
+        }
+
+        function cycleTheme() {
+            const order = ['light', 'dark', 'telemetry'];
+            const nextIdx = (order.indexOf(currentTheme) + 1) % order.length;
+            setTheme(order[nextIdx]);
+        }
+
+        // Category & Search Filtering
+        function filterCategory(catId) {
+            currentCategoryFilter = catId;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.getAttribute('data-cat') === catId) {
+                    btn.style.backgroundColor = 'var(--accent-primary)';
+                    btn.style.color = '#ffffff';
+                } else {
+                    btn.style.backgroundColor = 'var(--bg-tertiary)';
+                    btn.style.color = 'var(--text-secondary)';
+                }
+            });
+            handleSearchAndFilter();
+        }
+
+        function handleSearchAndFilter() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            clearBtn.classList.toggle('hidden', query.length === 0);
+
+            let visibleCount = 0;
+            const sections = document.querySelectorAll('[data-category-section]');
+
+            sections.forEach(section => {
+                const sectionCat = section.getAttribute('data-category-section');
+                const cards = section.querySelectorAll('[data-method-card]');
+                let sectionVisibleCards = 0;
+
+                const catMatches = (currentCategoryFilter === 'all' || currentCategoryFilter === sectionCat);
+
+                cards.forEach(card => {
+                    const searchableText = card.getAttribute('data-searchable');
+                    const textMatches = query === '' || searchableText.includes(query);
+
+                    if (catMatches && textMatches) {
+                        card.classList.remove('hidden');
+                        sectionVisibleCards++;
+                        visibleCount++;
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+
+                section.classList.toggle('hidden', sectionVisibleCards === 0);
+            });
+
+            document.getElementById('visibleCountBadge').textContent = visibleCount;
+            document.getElementById('emptySearchState').classList.toggle('hidden', visibleCount > 0);
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            filterCategory('all');
+        }
+
+        // Initialize Page on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            populateFontDropdowns();
+            loadSavedTypography();
+            updateNetworkFontBadge();
+            renderPaddockIndex();
+            renderMethodCards();
+            setTheme('dark');
+            filterCategory('all');
+
+            // Close Typography Popover when clicking outside or pressing Escape
+            document.addEventListener('click', (e) => {
+                const panel = document.getElementById('typoPopoverPanel');
+                const wrapper = document.getElementById('typographyMenuWrapper');
+                if (panel && !panel.classList.contains('hidden') && wrapper && !wrapper.contains(e.target)) {
+                    panel.classList.add('hidden');
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const panel = document.getElementById('typoPopoverPanel');
+                    if (panel) panel.classList.add('hidden');
+                }
+            });
+            window.addEventListener('online', updateNetworkFontBadge);
+            window.addEventListener('offline', updateNetworkFontBadge);
+        });
+    </script>
+</body>
+</html>
