@@ -1,0 +1,3 @@
+Implementation of effective study techniques 
+metacognition, flash cards 
+encouraging rapid read & retreival, hydration, skimming, scanning(NA) :)...
